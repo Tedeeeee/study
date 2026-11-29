@@ -26,6 +26,11 @@
 7. [이미지는 어디에 어떻게 저장될까?](registry-tag-digest.md)
    - 레지스트리와 push·pull, 이미지 이름의 구조, `docker tag`, 움직이는 태그와 `latest`, digest와 레이어를 같이 쓰는 기준을 정리한다.
 
+**Part 3. 실행 환경**
+
+8. [컨테이너 안의 데이터는 왜 사라질까?](volume-and-mount.md)
+   - 컨테이너마다 생기는 쓰기 층 폴더, 볼륨·bind mount·tmpfs가 저장되는 곳과 쓰임, 설정 파일을 고쳤을 때 앱에 반영되는 과정을 정리한다.
+
 ## 공부 계획
 
 주제를 통과하면 체크하고, 노트를 위 "읽는 순서"에 올린다.
@@ -45,7 +50,7 @@
 
 **Part 3. 실행 환경**
 
-- [ ] 8. 컨테이너 안의 데이터는 왜 사라질까? — volume, bind mount, tmpfs
+- [x] 8. 컨테이너 안의 데이터는 왜 사라질까? — volume, bind mount, tmpfs
 - [ ] 9. 컨테이너는 어떻게 시작하고 끝날까? — PID 1, 시그널과 graceful shutdown, 재시작 정책, 로그
 
 **Part 4. 네트워크**
