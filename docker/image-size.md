@@ -1,6 +1,6 @@
 # 이미지를 어떻게 작고 빠르게 만들까?
 
-[목차](README.md) · [이전: Dockerfile 한 줄은 무엇이 될까?](dockerfile-instructions.md)
+[목차](README.md) · [이전: Dockerfile 한 줄은 무엇이 될까?](dockerfile-instructions.md) · [다음: 이미지는 어디에 어떻게 저장될까?](registry-tag-digest.md)
 
 ## 다루는 범위
 
