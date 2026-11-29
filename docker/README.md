@@ -30,6 +30,8 @@
 
 8. [컨테이너 안의 데이터는 왜 사라질까?](volume-and-mount.md)
    - 컨테이너마다 생기는 쓰기 층 폴더, 볼륨·bind mount·tmpfs가 저장되는 곳과 쓰임, 설정 파일을 고쳤을 때 앱에 반영되는 과정을 정리한다.
+9. [컨테이너는 어떻게 시작하고 끝날까?](container-lifecycle.md)
+   - 메인 프로세스와 종료 코드, `docker stop`의 신호와 graceful shutdown, PID 1이 셸일 때의 문제, 재시작 정책, 도커가 로그를 받아 두는 방식을 정리한다.
 
 ## 공부 계획
 
@@ -51,7 +53,7 @@
 **Part 3. 실행 환경**
 
 - [x] 8. 컨테이너 안의 데이터는 왜 사라질까? — volume, bind mount, tmpfs
-- [ ] 9. 컨테이너는 어떻게 시작하고 끝날까? — PID 1, 시그널과 graceful shutdown, 재시작 정책, 로그
+- [x] 9. 컨테이너는 어떻게 시작하고 끝날까? — PID 1, 시그널과 graceful shutdown, 재시작 정책, 로그
 
 **Part 4. 네트워크**
 
