@@ -1,6 +1,6 @@
 # Dockerfile 한 줄은 무엇이 될까?
 
-[목차](README.md) · [이전: 이미지와 컨테이너는 뭐가 다를까?](image-and-container.md)
+[목차](README.md) · [이전: 이미지와 컨테이너는 뭐가 다를까?](image-and-container.md) · [다음: 이미지를 어떻게 작고 빠르게 만들까?](image-size.md)
 
 ## 다루는 범위
 

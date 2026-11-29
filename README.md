@@ -38,6 +38,7 @@
   - [도커 엔진은 어떻게 생겼을까?](docker/docker-engine.md)
   - [이미지와 컨테이너는 뭐가 다를까?](docker/image-and-container.md)
   - [Dockerfile 한 줄은 무엇이 될까?](docker/dockerfile-instructions.md)
+  - [이미지를 어떻게 작고 빠르게 만들까?](docker/image-size.md)
 
 - ### [Observability](observability/)
 
