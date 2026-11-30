@@ -55,6 +55,7 @@
   - [OTLP 메시지는 어떻게 생겼을까?](observability/otlp-message.md)
   - [Collector는 데이터를 어떻게 처리할까?](observability/collector-pipeline.md)
   - [Java Agent·Boot 내장·OTel Starter는 구조가 어떻게 다를까?](observability/zero-code-paths.md)
+  - [같은 요청인데 왜 이름·단위·Resource가 다를까?](observability/zero-code-differences.md)
   - [OTel과 데이터 수집·관리](observability/opentelemetry-and-collection.md)
   - [APM 서비스와 오픈소스 조합](observability/apm-and-backends.md)
 

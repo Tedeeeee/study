@@ -65,13 +65,13 @@ Agent를 설정 없이 붙였을 때의 기본값은 대략 이렇다.
 
 | 항목 | 기본값 |
 | --- | --- |
-| 보낼 곳 | `localhost:4317`(gRPC) 또는 `4318`(HTTP)의 OTLP |
+| 보낼 곳 | `localhost:4318`, `http/protobuf` (Agent 2.x 기준. Agent 1.x와 SDK 단독은 gRPC `4317`) |
 | 샘플링 | 부모 결정을 따르고, 루트는 전부 남김 |
 | `service.name` | `unknown_service:java` (또는 Agent가 추정한 이름) |
 
 그래서 실습 환경은 보통 로컬에 Collector를 띄워 둔다.
 
-> 확인 수준: 기본 프로토콜(gRPC/HTTP)은 Agent 버전마다 바뀐 적이 있어 확인이 필요하다.
+> 확인 수준: 처음엔 확인이 필요하다고 남겼다. 세미나 2회차 강의안에서 Agent 2.x와 Starter는 `http/protobuf`·4318이 기본이고, SDK 단독과 Agent 1.x는 gRPC·4317이 기본이라고 확인했다.
 
 ### 4. Collector: 앱과 백엔드 사이의 중간 정거장
 

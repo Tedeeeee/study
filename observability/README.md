@@ -32,6 +32,8 @@
 
 10. [Java Agent·Boot 내장·OTel Starter는 구조가 어떻게 다를까?](zero-code-paths.md)
     - 세 방식이 끼어드는 곳(JVM 클래스 로딩 vs Spring Bean)과 잡히는 범위, Agent jar가 JVM에 붙는 방식, Micrometer 창구와 OTLP 출구, signal마다 흩어진 Boot 설정과 로그 appender 연결을 정리한다.
+11. [같은 요청인데 왜 이름·단위·Resource가 다를까?](zero-code-differences.md)
+    - Micrometer와 semconv의 이름·단위(ms/s)·라벨 차이, Resource의 양, `OTEL_SERVICE_NAME`, 로그 연결선, 두 경로 중복, Starter의 Boot 버전 결합, "코드 변경 0"의 전제를 정리한다.
 
 ### 기존 정리
 
@@ -64,12 +66,13 @@
 **Part 3. 코드 수정 없이 계측하기**
 
 - [x] 10. Java Agent·Boot 내장·OTel Starter는 구조가 어떻게 다를까?
-- [ ] 11. 같은 요청인데 왜 이름·단위·Resource가 다를까? — 실습 비교와 흔한 함정
+- [x] 11. 같은 요청인데 왜 이름·단위·Resource가 다를까? — 실습 비교와 흔한 함정
 
 **Part 4. 코드로 직접 계측하기** (세미나 3·4회차, 2026-11-26 추가)
 
 - [ ] 12. Agent가 못 잡는 비즈니스 로직은 어떻게 계측할까? — Tracer로 span 직접 만들기, `@WithSpan`, `addEvent`·`recordException`
-- [ ] 13. HTTP가 아닌 길로 넘어가면 trace는 왜 끊길까? — Kafka 헤더에 `inject`·`extract`, 다른 스레드로 Context 넘기기
+- [ ] 13. HTTP가 아닌 길로 넘어가면 trace는 왜 끊길까? — Context와 propagator, Kafka 헤더에 `inject`·`extract`
+- [ ] 14. 다른 스레드로 넘어가면 trace는 어떻게 될까? — Executor 자동 전파와 직접 만든 큐, 요청 스레드에서 Context 잡아 두기
 
 세미나 실습은 직접 돌리지 않는다. 필요하면 그 단원에서 실습 설정과 목표만 정리한다.
 
