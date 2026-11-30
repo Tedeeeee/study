@@ -2,7 +2,7 @@
 
 [전체 목차](../README.md)
 
-시스템을 이해하기 위해 로그·메트릭·트레이스를 어떻게 남기고 잇는지, OpenTelemetry가 그 생성과 전송을 어떻게 표준화하는지, 코드를 고치지 않고 계측하는 방법은 무엇인지 공부한다. 참고 자료와 실습 환경은 [OpenTelemetry 세미나(VSFe/otel-seminar)](https://github.com/VSFe/otel-seminar) 0~2회차를 쓴다.
+시스템을 이해하기 위해 로그·메트릭·트레이스를 어떻게 남기고 잇는지, OpenTelemetry가 그 생성과 전송을 어떻게 표준화하는지, 코드를 고치지 않고 계측하는 방법은 무엇인지 공부한다. 참고 자료와 실습 환경은 [OpenTelemetry 세미나(VSFe/otel-seminar)](https://github.com/VSFe/otel-seminar) 0~4회차를 쓴다.
 
 ## 읽는 순서
 
@@ -27,6 +27,11 @@
    - Resource → Scope → 데이터 구조, Span Event와 LogRecord의 차이, 4317(gRPC)·4318(HTTP)과 protobuf·HTTP/2, semconv와 OTLP의 경계를 정리한다.
 9. [Collector는 데이터를 어떻게 처리할까?](collector-pipeline.md)
    - receiver·processor·exporter와 pipeline, processor 순서와 개인정보 지우기, tail sampling, Agent·Gateway 배포와 각각이 보는 범위를 정리한다.
+
+**Part 3. 코드 수정 없이 계측하기**
+
+10. [Java Agent·Boot 내장·OTel Starter는 구조가 어떻게 다를까?](zero-code-paths.md)
+    - 세 방식이 끼어드는 곳(JVM 클래스 로딩 vs Spring Bean)과 잡히는 범위, Agent jar가 JVM에 붙는 방식, Micrometer 창구와 OTLP 출구, signal마다 흩어진 Boot 설정과 로그 appender 연결을 정리한다.
 
 ### 기존 정리
 
@@ -58,7 +63,7 @@
 
 **Part 3. 코드 수정 없이 계측하기**
 
-- [ ] 10. Java Agent·Boot 내장·OTel Starter는 구조가 어떻게 다를까?
+- [x] 10. Java Agent·Boot 내장·OTel Starter는 구조가 어떻게 다를까?
 - [ ] 11. 같은 요청인데 왜 이름·단위·Resource가 다를까? — 실습 비교와 흔한 함정
 
 **Part 4. 코드로 직접 계측하기** (세미나 3·4회차, 2026-11-26 추가)

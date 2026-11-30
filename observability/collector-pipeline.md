@@ -1,6 +1,6 @@
 # Collector는 데이터를 어떻게 처리할까?
 
-[목차](README.md) · [이전: OTLP 메시지는 어떻게 생겼을까?](otlp-message.md)
+[목차](README.md) · [이전: OTLP 메시지는 어떻게 생겼을까?](otlp-message.md) · [다음: Java Agent·Boot 내장·OTel Starter는 구조가 어떻게 다를까?](zero-code-paths.md)
 
 ## 다루는 범위
 
