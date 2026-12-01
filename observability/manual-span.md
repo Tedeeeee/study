@@ -1,6 +1,6 @@
 # Agent가 못 잡는 비즈니스 로직은 어떻게 계측할까?
 
-[목차](README.md) · [이전: 같은 요청인데 왜 이름·단위·Resource가 다를까?](zero-code-differences.md)
+[목차](README.md) · [이전: 같은 요청인데 왜 이름·단위·Resource가 다를까?](zero-code-differences.md) · [다음: HTTP가 아닌 길로 넘어가면 trace는 왜 끊길까?](cross-process-propagation.md)
 
 ## 다루는 범위
 
@@ -295,7 +295,7 @@ GET /api/orders/{orderId}                 gateway      SERVER
 
 - `@RestControllerAdvice`가 처리한 예외도 SERVER span에 exception event로 남나? (8장부터 이어진 질문)
 - 예상된 실패를 팀에서 실제로 어떻게 분류하나 (ERROR 대신 attribute, 아니면 다른 규칙)
-- Kafka처럼 HTTP가 아닌 길로 넘어갈 때 Context는 어떻게 넘어가나 (13장)
+- ~~Kafka처럼 HTTP가 아닌 길로 넘어갈 때 Context는 어떻게 넘어가나~~ → [13장](cross-process-propagation.md)에서 정리했다.
 
 ## 참고 자료
 

@@ -39,6 +39,8 @@
 
 12. [Agent가 못 잡는 비즈니스 로직은 어떻게 계측할까?](manual-span.md)
     - Agent가 비워 두는 곳, `@WithSpan`과 Tracer API, `startSpan`과 `makeCurrent`, attribute·event·status·exception, `GlobalOpenTelemetry`와 Agent가 없을 때, `end()`·Scope와 ERROR 판정 함정, 키 이름과 버전 순서를 정리한다.
+13. [HTTP가 아닌 길로 넘어가면 trace는 왜 끊길까?](cross-process-propagation.md)
+    - ThreadLocal의 Context와 Scope, `traceparent`, Propagator의 `inject(current)`·`extract(root)`, Agent가 잇는 길과 못 잇는 길, Kafka 헤더와 수동 전파, PRODUCER span·헤더 중복·계측 두 벌 함정을 정리한다.
 
 ### 기존 정리
 
@@ -76,7 +78,7 @@
 **Part 4. 코드로 직접 계측하기** (세미나 3·4회차, 2026-11-26 추가)
 
 - [x] 12. Agent가 못 잡는 비즈니스 로직은 어떻게 계측할까? — Tracer로 span 직접 만들기, `@WithSpan`, `addEvent`·`recordException`
-- [ ] 13. HTTP가 아닌 길로 넘어가면 trace는 왜 끊길까? — Context와 propagator, Kafka 헤더에 `inject`·`extract`
+- [x] 13. HTTP가 아닌 길로 넘어가면 trace는 왜 끊길까? — Context와 propagator, Kafka 헤더에 `inject`·`extract`
 - [ ] 14. 다른 스레드로 넘어가면 trace는 어떻게 될까? — Executor 자동 전파와 직접 만든 큐, 요청 스레드에서 Context 잡아 두기
 
 세미나 실습은 직접 돌리지 않는다. 필요하면 그 단원에서 실습 설정과 목표만 정리한다.

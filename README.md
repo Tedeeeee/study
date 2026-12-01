@@ -57,6 +57,7 @@
   - [Java Agent·Boot 내장·OTel Starter는 구조가 어떻게 다를까?](observability/zero-code-paths.md)
   - [같은 요청인데 왜 이름·단위·Resource가 다를까?](observability/zero-code-differences.md)
   - [Agent가 못 잡는 비즈니스 로직은 어떻게 계측할까?](observability/manual-span.md)
+  - [HTTP가 아닌 길로 넘어가면 trace는 왜 끊길까?](observability/cross-process-propagation.md)
   - [OTel과 데이터 수집·관리](observability/opentelemetry-and-collection.md)
   - [APM 서비스와 오픈소스 조합](observability/apm-and-backends.md)
 
