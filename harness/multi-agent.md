@@ -1,6 +1,6 @@
 # 여러 에이전트로 나누면 무엇이 좋아지고 무엇이 비싸질까?
 
-[목차](README.md) · [이전: 몇 시간짜리 일은 어떻게 이어 갈까?](long-running-work.md)
+[목차](README.md) · [이전: 몇 시간짜리 일은 어떻게 이어 갈까?](long-running-work.md) · [다음: 하네스가 잘 돌고 있는지 어떻게 알까?](measuring-harness.md)
 
 ## 다루는 범위
 
