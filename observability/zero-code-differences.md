@@ -1,6 +1,6 @@
 # 같은 요청인데 왜 이름·단위·Resource가 다를까?
 
-[목차](README.md) · [이전: Java Agent·Boot 내장·OTel Starter는 구조가 어떻게 다를까?](zero-code-paths.md)
+[목차](README.md) · [이전: Java Agent·Boot 내장·OTel Starter는 구조가 어떻게 다를까?](zero-code-paths.md) · [다음: Agent가 못 잡는 비즈니스 로직은 어떻게 계측할까?](manual-span.md)
 
 ## 다루는 범위
 
@@ -208,7 +208,7 @@ Boot 내장에서는 `ObservationRegistry`가 있지만, Agent로 바꾸면서 B
 
 - Boot 내장 로그에서 inventory만 trace_id가 붙은 줄이 18개인 이유
 - Collector `transform` processor로 Micrometer식 이름·단위를 semconv로 바꾸는 실제 설정은 어떻게 생겼나
-- Agent에서 `GlobalOpenTelemetry.getTracer`는 동작하는데 Starter에서는 no-op이 된다. 직접 span을 만들 때(12장) 이 차이가 어떻게 드러나나
+- ~~Agent에서 `GlobalOpenTelemetry.getTracer`는 동작하는데 Starter에서는 no-op이 된다. 직접 span을 만들 때 이 차이가 어떻게 드러나나~~ → [12장](manual-span.md)에서 정리했다. Starter는 `OpenTelemetry` 빈을 주입받아야 한다.
 
 ## 참고 자료
 

@@ -35,6 +35,11 @@
 11. [같은 요청인데 왜 이름·단위·Resource가 다를까?](zero-code-differences.md)
     - Micrometer와 semconv의 이름·단위(ms/s)·라벨 차이, Resource의 양, `OTEL_SERVICE_NAME`, 로그 연결선, 두 경로 중복, Starter의 Boot 버전 결합, "코드 변경 0"의 전제를 정리한다.
 
+**Part 4. 코드로 직접 계측하기**
+
+12. [Agent가 못 잡는 비즈니스 로직은 어떻게 계측할까?](manual-span.md)
+    - Agent가 비워 두는 곳, `@WithSpan`과 Tracer API, `startSpan`과 `makeCurrent`, attribute·event·status·exception, `GlobalOpenTelemetry`와 Agent가 없을 때, `end()`·Scope와 ERROR 판정 함정, 키 이름과 버전 순서를 정리한다.
+
 ### 기존 정리
 
 공부 계획을 세우기 전에 쓴 노트다. 아래 계획의 해당 주제를 통과하면 새 노트로 바꾼다.
@@ -70,7 +75,7 @@
 
 **Part 4. 코드로 직접 계측하기** (세미나 3·4회차, 2026-11-26 추가)
 
-- [ ] 12. Agent가 못 잡는 비즈니스 로직은 어떻게 계측할까? — Tracer로 span 직접 만들기, `@WithSpan`, `addEvent`·`recordException`
+- [x] 12. Agent가 못 잡는 비즈니스 로직은 어떻게 계측할까? — Tracer로 span 직접 만들기, `@WithSpan`, `addEvent`·`recordException`
 - [ ] 13. HTTP가 아닌 길로 넘어가면 trace는 왜 끊길까? — Context와 propagator, Kafka 헤더에 `inject`·`extract`
 - [ ] 14. 다른 스레드로 넘어가면 trace는 어떻게 될까? — Executor 자동 전파와 직접 만든 큐, 요청 스레드에서 Context 잡아 두기
 
