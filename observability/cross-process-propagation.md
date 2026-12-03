@@ -1,6 +1,6 @@
 # HTTP가 아닌 길로 넘어가면 trace는 왜 끊길까?
 
-[목차](README.md) · [이전: Agent가 못 잡는 비즈니스 로직은 어떻게 계측할까?](manual-span.md)
+[목차](README.md) · [이전: Agent가 못 잡는 비즈니스 로직은 어떻게 계측할까?](manual-span.md) · [다음: 다른 스레드로 넘어가면 trace는 어떻게 될까?](thread-context.md)
 
 ## 다루는 범위
 
@@ -320,7 +320,7 @@ GET /internal/orders/{orderId}     order         SERVER
 
 ## 남은 질문
 
-- 같은 앱 안에서 다른 스레드로 넘어가면 Context는 어떻게 되나 (14장, 4회차 실습 4-3)
+- ~~같은 앱 안에서 다른 스레드로 넘어가면 Context는 어떻게 되나~~ → [14장](thread-context.md)에서 정리했다. Context 객체를 기록에 담아 넘기고 받는 스레드에서 `makeCurrent()`한다.
 - outbox처럼 오래 걸리는 비동기 처리는 부모-자식과 span link 중 무엇으로 잇는 게 좋을까
 - baggage는 무엇을 담고 언제 쓰나
 
