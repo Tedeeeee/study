@@ -61,6 +61,7 @@
   - [다른 스레드로 넘어가면 trace는 어떻게 될까?](observability/thread-context.md)
   - [Collector는 왜 두고, Agent와 Gateway는 어떻게 나눌까?](observability/collector-agent-gateway.md)
   - [Collector가 잘 돌고 있는지 어떻게 볼까?](observability/collector-self-monitoring.md)
+  - [processor 체인은 어떤 순서로 쌓을까?](observability/processor-chain.md)
   - [OTel과 데이터 수집·관리](observability/opentelemetry-and-collection.md)
   - [APM 서비스와 오픈소스 조합](observability/apm-and-backends.md)
 

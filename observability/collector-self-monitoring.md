@@ -1,6 +1,6 @@
 # Collector가 잘 돌고 있는지 어떻게 볼까?
 
-[목차](README.md) · [이전: Collector는 왜 두고, Agent와 Gateway는 어떻게 나눌까?](collector-agent-gateway.md)
+[목차](README.md) · [이전: Collector는 왜 두고, Agent와 Gateway는 어떻게 나눌까?](collector-agent-gateway.md) · [다음: processor 체인은 어떤 순서로 쌓을까?](processor-chain.md)
 
 ## 다루는 범위
 
