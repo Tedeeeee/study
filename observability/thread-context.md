@@ -1,6 +1,6 @@
 # 다른 스레드로 넘어가면 trace는 어떻게 될까?
 
-[목차](README.md) · [이전: HTTP가 아닌 길로 넘어가면 trace는 왜 끊길까?](cross-process-propagation.md)
+[목차](README.md) · [이전: HTTP가 아닌 길로 넘어가면 trace는 왜 끊길까?](cross-process-propagation.md) · [다음: Collector는 왜 두고, Agent와 Gateway는 어떻게 나눌까?](collector-agent-gateway.md)
 
 ## 다루는 범위
 

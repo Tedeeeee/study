@@ -190,7 +190,7 @@ Agent가 있어서 생기는 장점은 세 가지다.
 
 ## 남은 질문
 
-- 세미나 실습 환경의 Collector 설정 파일은 어떻게 생겼나? pipeline을 직접 읽어 보기
+- ~~세미나 실습 환경의 Collector 설정 파일은 어떻게 생겼나? pipeline을 직접 읽어 보기~~ → [15장](collector-agent-gateway.md)에서 `agent.yaml`과 `gateway.yaml`을 읽었다. processor 가공 체인은 17장에서 본다.
 - Java Agent가 기본으로 보내는 JVM 런타임 메트릭의 이름과 활성화 여부 (10장)
 - 서비스별로 나눠 보내는 routing 부품의 현재 이름과 설정
 - tail sampling 정책(에러, 지연, 확률)을 실제로 어떻게 조합해 쓰나

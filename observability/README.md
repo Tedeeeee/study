@@ -44,6 +44,11 @@
 14. [다른 스레드로 넘어가면 trace는 어떻게 될까?](thread-context.md)
     - ThreadLocal과 전용 스레드, Executor 제출만 잇는 Agent, 읽기(`current`)·만들기(`startSpan`)·쥐기(`makeCurrent`), Context를 기록에 담아 넘기기, 2차 `makeCurrent` 누락 함정, trace 길이와 응답 시간의 차이를 정리한다.
 
+**Part 5. Collector 운영**
+
+15. [Collector는 왜 두고, Agent와 Gateway는 어떻게 나눌까?](collector-agent-gateway.md)
+    - 앱이 Collector 주소만 아는 구조, 없을 때의 문제 세 가지, 배포판, 앱 → Agent → Gateway → 백엔드 길과 HTTP·gRPC·protobuf, 역할 분담과 hostmetrics, `resourcedetection`의 `override: false` 실측, 메모리 한도 128·384MiB를 정리한다.
+
 ### 기존 정리
 
 공부 계획을 세우기 전에 쓴 노트다. 아래 계획의 해당 주제를 통과하면 새 노트로 바꾼다.
@@ -85,7 +90,7 @@
 
 **Part 5. Collector 운영** (세미나 5·6회차, 2026-12-04 추가)
 
-- [ ] 15. Collector는 왜 두고, Agent와 Gateway는 어떻게 나눌까? — 앱이 알아야 할 것 줄이기, 없을 때의 문제, 배포판, 역할 분담, `resourcedetection`의 `override`
+- [x] 15. Collector는 왜 두고, Agent와 Gateway는 어떻게 나눌까? — 앱이 알아야 할 것 줄이기, 없을 때의 문제, 배포판, 역할 분담, `resourcedetection`의 `override`
 - [ ] 16. Collector가 잘 돌고 있는지 어떻게 볼까? — zpages, health_check, 자체 메트릭(accepted vs sent), debug exporter 팬아웃과 validate, 흔한 함정
 - [ ] 17. processor 체인은 어떤 순서로 쌓을까? — 순서 = 비용, `error_mode`, OTTL, filter·transform·resource·tail_sampling
 - [ ] 18. 샘플링하면 지표는 어떻게 세나? — connector(`forward`·`spanmetrics`) 분기, cardinality, exemplar와 `decision_wait` 함정

@@ -59,6 +59,7 @@
   - [Agent가 못 잡는 비즈니스 로직은 어떻게 계측할까?](observability/manual-span.md)
   - [HTTP가 아닌 길로 넘어가면 trace는 왜 끊길까?](observability/cross-process-propagation.md)
   - [다른 스레드로 넘어가면 trace는 어떻게 될까?](observability/thread-context.md)
+  - [Collector는 왜 두고, Agent와 Gateway는 어떻게 나눌까?](observability/collector-agent-gateway.md)
   - [OTel과 데이터 수집·관리](observability/opentelemetry-and-collection.md)
   - [APM 서비스와 오픈소스 조합](observability/apm-and-backends.md)
 
