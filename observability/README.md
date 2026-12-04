@@ -48,6 +48,8 @@
 
 15. [Collector는 왜 두고, Agent와 Gateway는 어떻게 나눌까?](collector-agent-gateway.md)
     - 앱이 Collector 주소만 아는 구조, 없을 때의 문제 세 가지, 배포판, 앱 → Agent → Gateway → 백엔드 길과 HTTP·gRPC·protobuf, 역할 분담과 hostmetrics, `resourcedetection`의 `override: false` 실측, 메모리 한도 128·384MiB를 정리한다.
+16. [Collector가 잘 돌고 있는지 어떻게 볼까?](collector-self-monitoring.md)
+    - 셀프 모니터링의 세 창문(health_check 생사, zpages 구성, 자체 메트릭 accepted vs sent), 감시자의 감시자, debug exporter 팬아웃과 성능, `otelcol validate`가 못 잡는 것, 흔한 함정 네 가지를 정리한다.
 
 ### 기존 정리
 
@@ -91,7 +93,7 @@
 **Part 5. Collector 운영** (세미나 5·6회차, 2026-12-04 추가)
 
 - [x] 15. Collector는 왜 두고, Agent와 Gateway는 어떻게 나눌까? — 앱이 알아야 할 것 줄이기, 없을 때의 문제, 배포판, 역할 분담, `resourcedetection`의 `override`
-- [ ] 16. Collector가 잘 돌고 있는지 어떻게 볼까? — zpages, health_check, 자체 메트릭(accepted vs sent), debug exporter 팬아웃과 validate, 흔한 함정
+- [x] 16. Collector가 잘 돌고 있는지 어떻게 볼까? — zpages, health_check, 자체 메트릭(accepted vs sent), debug exporter 팬아웃과 validate, 흔한 함정
 - [ ] 17. processor 체인은 어떤 순서로 쌓을까? — 순서 = 비용, `error_mode`, OTTL, filter·transform·resource·tail_sampling
 - [ ] 18. 샘플링하면 지표는 어떻게 세나? — connector(`forward`·`spanmetrics`) 분기, cardinality, exemplar와 `decision_wait` 함정
 - [ ] 19. 백엔드가 죽으면 데이터는 어디서 사라질까? — exporter 큐와 재시도, 두 가지 손실 경로, back pressure가 멈추는 곳

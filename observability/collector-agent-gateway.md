@@ -1,6 +1,6 @@
 # Collector는 왜 두고, Agent와 Gateway는 어떻게 나눌까?
 
-[목차](README.md) · [이전: 다른 스레드로 넘어가면 trace는 어떻게 될까?](thread-context.md)
+[목차](README.md) · [이전: 다른 스레드로 넘어가면 trace는 어떻게 될까?](thread-context.md) · [다음: Collector가 잘 돌고 있는지 어떻게 볼까?](collector-self-monitoring.md)
 
 ## 다루는 범위
 
@@ -290,7 +290,7 @@ D. 앱이 host.name을 안 보냄, override: false
 
 - Gateway를 여러 대로 늘리면 tail sampling을 위해 같은 trace를 한 Gateway로 모으는 방법(9장의 loadbalancing exporter)을 실제로 어떻게 설정하나
 - k8s DaemonSet으로 Agent를 띄울 때 `host.name`은 노드 이름이 되나, Pod 이름이 되나
-- Collector 자체 메트릭으로 `memory_limiter` 거절을 어떻게 보나 → 16장
+- ~~Collector 자체 메트릭으로 `memory_limiter` 거절을 어떻게 보나~~ → [16장](collector-self-monitoring.md)에서 자체 메트릭(accepted vs sent, 메모리)을 정리했다. 실패 종류별 메트릭은 19장에서 본다.
 
 ## 참고 자료
 
