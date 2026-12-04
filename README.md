@@ -79,6 +79,7 @@
 
   - [Redis는 왜 빠를까?](redis/why-redis-fast.md)
   - [자료구조는 언제 무엇을 쓸까?](redis/data-structures.md)
+  - [키는 언제 사라질까?](redis/ttl-and-eviction.md)
 
 ## 📌 AI
 

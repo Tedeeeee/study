@@ -1,6 +1,6 @@
 # 자료구조는 언제 무엇을 쓸까?
 
-[목차](README.md) · [이전: Redis는 왜 빠를까?](why-redis-fast.md)
+[목차](README.md) · [이전: Redis는 왜 빠를까?](why-redis-fast.md) · [다음: 키는 언제 사라질까?](ttl-and-eviction.md)
 
 ## 다루는 범위
 
