@@ -2,7 +2,7 @@
 
 [전체 목차](../README.md)
 
-시스템을 이해하기 위해 로그·메트릭·트레이스를 어떻게 남기고 잇는지, OpenTelemetry가 그 생성과 전송을 어떻게 표준화하는지, 코드를 고치지 않고 계측하는 방법은 무엇인지 공부한다. 참고 자료와 실습 환경은 [OpenTelemetry 세미나(VSFe/otel-seminar)](https://github.com/VSFe/otel-seminar) 0~4회차를 쓴다.
+시스템을 이해하기 위해 로그·메트릭·트레이스를 어떻게 남기고 잇는지, OpenTelemetry가 그 생성과 전송을 어떻게 표준화하는지, 코드를 고치지 않고 계측하는 방법은 무엇인지 공부한다. 참고 자료와 실습 환경은 [OpenTelemetry 세미나(VSFe/otel-seminar)](https://github.com/VSFe/otel-seminar) 0~6회차를 쓴다.
 
 ## 읽는 순서
 
@@ -82,6 +82,14 @@
 - [x] 12. Agent가 못 잡는 비즈니스 로직은 어떻게 계측할까? — Tracer로 span 직접 만들기, `@WithSpan`, `addEvent`·`recordException`
 - [x] 13. HTTP가 아닌 길로 넘어가면 trace는 왜 끊길까? — Context와 propagator, Kafka 헤더에 `inject`·`extract`
 - [x] 14. 다른 스레드로 넘어가면 trace는 어떻게 될까? — Executor 자동 전파와 직접 만든 큐, 요청 스레드에서 Context 잡아 두기
+
+**Part 5. Collector 운영** (세미나 5·6회차, 2026-12-04 추가)
+
+- [ ] 15. Collector는 왜 두고, Agent와 Gateway는 어떻게 나눌까? — 앱이 알아야 할 것 줄이기, 없을 때의 문제, 배포판, 역할 분담, `resourcedetection`의 `override`
+- [ ] 16. Collector가 잘 돌고 있는지 어떻게 볼까? — zpages, health_check, 자체 메트릭(accepted vs sent), debug exporter 팬아웃과 validate, 흔한 함정
+- [ ] 17. processor 체인은 어떤 순서로 쌓을까? — 순서 = 비용, `error_mode`, OTTL, filter·transform·resource·tail_sampling
+- [ ] 18. 샘플링하면 지표는 어떻게 세나? — connector(`forward`·`spanmetrics`) 분기, cardinality, exemplar와 `decision_wait` 함정
+- [ ] 19. 백엔드가 죽으면 데이터는 어디서 사라질까? — exporter 큐와 재시도, 두 가지 손실 경로, back pressure가 멈추는 곳
 
 세미나 실습은 직접 돌리지 않는다. 필요하면 그 단원에서 실습 설정과 목표만 정리한다.
 
