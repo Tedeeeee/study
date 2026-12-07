@@ -52,6 +52,8 @@
     - 셀프 모니터링의 세 창문(health_check 생사, zpages 구성, 자체 메트릭 accepted vs sent), 감시자의 감시자, debug exporter 팬아웃과 성능, `otelcol validate`가 못 잡는 것, 흔한 함정 네 가지를 정리한다.
 17. [processor 체인은 어떤 순서로 쌓을까?](processor-chain.md)
     - 순서 = 비용, OTTL과 `error_mode`, filter의 구멍 기준, transform의 2차 방어선 한계, Resource 칸·키·도구 구분과 insert·upsert(누가 정답인가), tail_sampling 정책과 실측, 신호별 조립을 정리한다.
+18. [샘플링하면 지표는 어떻게 세나?](sampling-and-metrics.md)
+    - 샘플링 뒤 RED 왜곡, 버리기 전 복사(팬아웃)와 connector(`forward`·`spanmetrics`), gateway 파이프라인 다섯 개, spanmetrics 설정, cardinality(96 series), exemplar의 `trace not found`, `decision_wait`보다 늦은 span, 0.161 이름 변경과 라벨 함정, 앱·agent는 재고 gateway가 요리하는 역할 분담을 정리한다.
 
 ### 기존 정리
 
@@ -97,7 +99,7 @@
 - [x] 15. Collector는 왜 두고, Agent와 Gateway는 어떻게 나눌까? — 앱이 알아야 할 것 줄이기, 없을 때의 문제, 배포판, 역할 분담, `resourcedetection`의 `override`
 - [x] 16. Collector가 잘 돌고 있는지 어떻게 볼까? — zpages, health_check, 자체 메트릭(accepted vs sent), debug exporter 팬아웃과 validate, 흔한 함정
 - [x] 17. processor 체인은 어떤 순서로 쌓을까? — 순서 = 비용, `error_mode`, OTTL, filter·transform·resource·tail_sampling
-- [ ] 18. 샘플링하면 지표는 어떻게 세나? — connector(`forward`·`spanmetrics`) 분기, cardinality, exemplar와 `decision_wait` 함정
+- [x] 18. 샘플링하면 지표는 어떻게 세나? — connector(`forward`·`spanmetrics`) 분기, cardinality, exemplar와 `decision_wait` 함정
 - [ ] 19. 백엔드가 죽으면 데이터는 어디서 사라질까? — exporter 큐와 재시도, 두 가지 손실 경로, back pressure가 멈추는 곳
 
 세미나 실습은 직접 돌리지 않는다. 필요하면 그 단원에서 실습 설정과 목표만 정리한다.

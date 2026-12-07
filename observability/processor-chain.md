@@ -1,10 +1,10 @@
 # processor 체인은 어떤 순서로 쌓을까?
 
-[목차](README.md) · [이전: Collector가 잘 돌고 있는지 어떻게 볼까?](collector-self-monitoring.md)
+[목차](README.md) · [이전: Collector가 잘 돌고 있는지 어떻게 볼까?](collector-self-monitoring.md) · [다음: 샘플링하면 지표는 어떻게 세나?](sampling-and-metrics.md)
 
 ## 다루는 범위
 
-Gateway에 가공 단계를 쌓는 원칙(순서 = 비용)과 processor들이 같이 쓰는 OTTL, 문장이 실패할 때의 `error_mode`를 정리한다. 이어서 네 가지 가공인 filter(헬스체크 버리기), transform(개인정보 가리기와 그 한계), resource(출처 정보와 insert·upsert), tail_sampling(정책과 실측)을 본다. 마지막으로 신호별로 processor를 골라 조립한 모양과, 샘플링 뒤에서 지표를 세면 틀어지는 문제(18장으로 이어짐)를 짚는다.
+Gateway에 가공 단계를 쌓는 원칙(순서 = 비용)과 processor들이 같이 쓰는 OTTL, 문장이 실패할 때의 `error_mode`를 정리한다. 이어서 네 가지 가공인 filter(헬스체크 버리기), transform(개인정보 가리기와 그 한계), resource(출처 정보와 insert·upsert), tail_sampling(정책과 실측)을 본다. 마지막으로 신호별로 processor를 골라 조립한 모양과, 샘플링 뒤에서 지표를 세면 틀어지는 문제([18장](sampling-and-metrics.md)으로 이어짐)를 짚는다.
 
 [9장](collector-pipeline.md)에서 개념으로 본 processor 순서와 2차 방어선을 실제 설정과 실측으로 다시 확인하는 장이다. 세미나 6회차 강의안 PDF(`06-pipeline-design.pdf`) p2~p13, p24와 `sessions/06-pipeline`의 start·solution `gateway.yaml`을 보고 정리했다. 실습은 직접 돌리지 않았다.
 
@@ -232,7 +232,7 @@ processor는 위에 한 번 정의하고 파이프라인마다 필요한 것만 
 
 `resource/env`는 셋 다 들어간다. 아무 신호에나 넣을 수는 없다. `tail_sampling`은 trace 전용이고, `filter`는 신호마다 조건 칸(`traces: span:`, `metrics: datapoint:`)이 달라서 따로 정의했다.
 
-**남은 문제:** 이대로면 tail_sampling 뒤 Tempo에는 60건 중 41건만 간다. 이 trace로 요청 수, 에러율을 세면 실제보다 작게 나온다. 그래서 solution은 trace 파이프라인을 둘로 나눈다(18장 connector).
+**남은 문제:** 이대로면 tail_sampling 뒤 Tempo에는 60건 중 41건만 간다. 이 trace로 세면 요청 수는 실제보다 작게, 에러율은 크게 나온다(33% → 49%). 그래서 solution은 trace 파이프라인을 둘로 나눈다([18장](sampling-and-metrics.md) connector).
 
 ## 헷갈렸던 점
 
@@ -324,7 +324,7 @@ service.version          1.2.0    unknown (insert)     1.2.0     ← 앱이 정�
 service.version          (없음)   unknown (insert)     unknown   ← 빈칸만 채움
 ```
 
-solution `gateway.yaml`의 실제 trace 파이프라인은 connector로 둘로 나뉘어 있다(18장).
+solution `gateway.yaml`의 실제 trace 파이프라인은 connector로 둘로 나뉘어 있다([18장](sampling-and-metrics.md)).
 
 ```yaml
 traces/ingest:

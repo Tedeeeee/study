@@ -184,7 +184,8 @@ Metric: p99가 3초로 튐 (service.name=order-service)
 
 - Java Agent가 MDC에 넣는 키 이름과 로그 내보내기 기본값은 버전별로 어떻게 다른가?
 - `OTEL_SERVICE_NAME`을 안 주면 최신 Agent는 이름을 어떻게 정하나? (10장 실습에서 확인)
-- 세미나 환경의 저장소와 화면(Grafana 등)에서 Exemplar → Trace, Trace → Log 이동이 실제로 되는가?
+- ~~세미나 환경의 Grafana에서 Exemplar → Trace 이동이 실제로 되는가?~~ → [18장](sampling-and-metrics.md)에서 정리했다. 되지만 tail_sampling과 같이 쓰면 빠른 200의 약 80%는 `trace not found`가 뜬다.
+- 세미나 환경의 Grafana에서 Trace → Log 이동이 실제로 되는가?
 
 ## 참고 자료
 
