@@ -1,6 +1,6 @@
 # 샘플링하면 지표는 어떻게 세나?
 
-[목차](README.md) · [이전: processor 체인은 어떤 순서로 쌓을까?](processor-chain.md)
+[목차](README.md) · [이전: processor 체인은 어떤 순서로 쌓을까?](processor-chain.md) · [다음: 백엔드가 죽으면 데이터는 어디서 사라질까?](backend-failure-queue.md)
 
 ## 다루는 범위
 

@@ -63,6 +63,7 @@
   - [Collector가 잘 돌고 있는지 어떻게 볼까?](observability/collector-self-monitoring.md)
   - [processor 체인은 어떤 순서로 쌓을까?](observability/processor-chain.md)
   - [샘플링하면 지표는 어떻게 세나?](observability/sampling-and-metrics.md)
+  - [백엔드가 죽으면 데이터는 어디서 사라질까?](observability/backend-failure-queue.md)
   - [OTel과 데이터 수집·관리](observability/opentelemetry-and-collection.md)
   - [APM 서비스와 오픈소스 조합](observability/apm-and-backends.md)
 

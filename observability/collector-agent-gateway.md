@@ -52,7 +52,7 @@ Grafana는 데이터를 저장하지 않고, 세 백엔드를 데이터 소스�
 
 셋 다 앱 안에 두면 비용이 앱 개수만큼 늘고, Collector로 빼면 한 곳에서 끝난다.
 
-Collector가 있어도 앱 안에 작은 큐(SDK의 BatchSpanProcessor, 기본 2048개)는 있다. Collector까지 죽으면 이 큐가 차고, 넘친 데이터는 **앱이 기다리지 않고 버린다.** 주문 처리가 멈추는 것보다 관측 데이터 일부를 잃는 게 낫다는 설계다. 그래서 앱 쪽에서 따로 대비할 건 거의 없고, 앱 옆 Agent를 잘 살려 두는 게 대비다. (기본 2048개는 세미나 6회차 자료, "넘치면 버린다"는 OTel SDK 일반 동작. 자세한 건 19장)
+Collector가 있어도 앱 안에 작은 큐(SDK의 BatchSpanProcessor, 기본 2048개)는 있다. Collector까지 죽으면 이 큐가 차고, 넘친 데이터는 **앱이 기다리지 않고 버린다.** 주문 처리가 멈추는 것보다 관측 데이터 일부를 잃는 게 낫다는 설계다. 그래서 앱 쪽에서 따로 대비할 건 거의 없고, 앱 옆 Agent를 잘 살려 두는 게 대비다. (기본 2048개는 세미나 6회차 자료, "넘치면 버린다"는 OTel SDK 일반 동작. 자세한 건 [19장](backend-failure-queue.md))
 
 ### 3. Collector 배포판
 
@@ -290,7 +290,7 @@ D. 앱이 host.name을 안 보냄, override: false
 
 - Gateway를 여러 대로 늘리면 tail sampling을 위해 같은 trace를 한 Gateway로 모으는 방법(9장의 loadbalancing exporter)을 실제로 어떻게 설정하나
 - k8s DaemonSet으로 Agent를 띄울 때 `host.name`은 노드 이름이 되나, Pod 이름이 되나
-- ~~Collector 자체 메트릭으로 `memory_limiter` 거절을 어떻게 보나~~ → [16장](collector-self-monitoring.md)에서 자체 메트릭(accepted vs sent, 메모리)을 정리했다. 실패 종류별 메트릭은 19장에서 본다.
+- ~~Collector 자체 메트릭으로 `memory_limiter` 거절을 어떻게 보나~~ → [16장](collector-self-monitoring.md)에서 자체 메트릭(accepted vs sent, 메모리)을 정리했다. 실패 종류별 메트릭은 [19장](backend-failure-queue.md)에서 정리했다.
 
 ## 참고 자료
 

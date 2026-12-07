@@ -187,7 +187,7 @@ otelcol_process_memory_rss
 | 원인이 큐가 꽉 찬 건지, 보내다 실패한 건지 | 주문 1001번 trace가 그 안에 있었는지 |
 | 어느 exporter에서 생겼는지 | 빠진 데이터를 되살리는 법 |
 
-그래서 셀프 모니터링은 정확한 원인보다 "지금 이상한가, 어디쯤인가"를 빨리 아는 게 먼저다. 다만 거절 수, 큐 넣기 실패 수, 전송 실패 수처럼 실패를 종류별로 세는 메트릭도 있어서 원인을 꽤 좁혀 준다(19장).
+그래서 셀프 모니터링은 정확한 원인보다 "지금 이상한가, 어디쯤인가"를 빨리 아는 게 먼저다. 다만 거절 수, 큐 넣기 실패 수, 전송 실패 수처럼 실패를 종류별로 세는 메트릭도 있어서 원인을 꽤 좁혀 준다([19장](backend-failure-queue.md)).
 
 | 단계 | 질문 | 도구 |
 | --- | --- | --- |
@@ -364,7 +364,7 @@ Span #0
 
 ## 남은 질문
 
-- 실패를 종류별로 세는 자체 메트릭(거절, 큐 넣기 실패, 전송 실패)은 각각 이름이 뭐고 어떻게 읽나 → 19장
+- ~~실패를 종류별로 세는 자체 메트릭(거절, 큐 넣기 실패, 전송 실패)은 각각 이름이 뭐고 어떻게 읽나~~ → [19장](backend-failure-queue.md)에서 정리했다. `otelcol_receiver_refused_spans`, `otelcol_exporter_enqueue_failed_spans`, `otelcol_exporter_send_failed_spans`이고, 실패 카운터는 첫 실패 전에는 시계열이 없다.
 - Agent 자체 메트릭까지 Prometheus로 긁으려면 `prometheus.yml`을 어떻게 고치나
 - k8s에서 health_check를 liveness와 readiness에 각각 어떻게 연결하나
 
