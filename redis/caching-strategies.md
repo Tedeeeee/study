@@ -1,6 +1,6 @@
 # 캐시는 어떻게 붙일까?
 
-[목차](README.md) · [이전: 키는 언제 사라질까?](ttl-and-eviction.md)
+[목차](README.md) · [이전: 키는 언제 사라질까?](ttl-and-eviction.md) · [다음: 여러 요청이 동시에 오면?](atomicity-and-locks.md)
 
 ## 다루는 범위
 
