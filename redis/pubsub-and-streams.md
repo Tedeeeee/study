@@ -1,6 +1,6 @@
 # 메시지 전달에도 쓸 수 있을까?
 
-[목차](README.md) · [이전: 여러 요청이 동시에 오면?](atomicity-and-locks.md)
+[목차](README.md) · [이전: 여러 요청이 동시에 오면?](atomicity-and-locks.md) · [다음: 꺼지면 데이터는 어떻게 될까?](persistence.md)
 
 ## 다루는 범위
 

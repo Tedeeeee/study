@@ -85,6 +85,7 @@
   - [캐시는 어떻게 붙일까?](redis/caching-strategies.md)
   - [여러 요청이 동시에 오면?](redis/atomicity-and-locks.md)
   - [메시지 전달에도 쓸 수 있을까?](redis/pubsub-and-streams.md)
+  - [꺼지면 데이터는 어떻게 될까?](redis/persistence.md)
 
 ## 📌 AI
 

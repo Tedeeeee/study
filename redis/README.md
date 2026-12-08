@@ -18,6 +18,8 @@ Redis의 동작 원리와 사용법을 서버 한 대 → 애플리케이션에�
    - 명령 묶기와 원자성, `MULTI/EXEC`와 Lua 비교, `SET NX EX` 분산 락과 안전하게 푸는 법, Redisson watchdog과 `leaseTime`, 요청 수 제한(fixed·sliding window)을 정리한다.
 6. [메시지 전달에도 쓸 수 있을까?](pubsub-and-streams.md)
    - Pub/Sub의 동작과 한계, Streams와 Consumer Group·`XACK`, 처리 중 죽은 메시지 재처리, Kafka·RabbitMQ와 비교, 큐로 Redis를 쓸 때의 판단 기준을 정리한다.
+7. [꺼지면 데이터는 어떻게 될까?](persistence.md)
+   - RDB와 AOF, AOF rewrite와 Redis 7 파일 구성, `appendfsync`와 기본 설정, `fork()`와 Copy-on-Write, 페이지 테이블, 두 방식 조합과 `maxmemory` 여유를 정리한다.
 
 ## 공부 계획
 
@@ -37,7 +39,7 @@ Redis의 동작 원리와 사용법을 서버 한 대 → 애플리케이션에�
 
 **Part 3. 운영하기**
 
-- [ ] 7. 꺼지면 데이터는 어떻게 될까? — RDB와 AOF, fork와 Copy-on-Write
+- [x] 7. 꺼지면 데이터는 어떻게 될까? — RDB와 AOF, fork와 Copy-on-Write
 - [ ] 8. 서버가 죽으면? — 복제와 Sentinel
 - [ ] 9. 데이터가 서버 한 대를 넘으면? — Cluster와 해시 슬롯, 리샤딩, 멀티 키 명령의 제약
 
