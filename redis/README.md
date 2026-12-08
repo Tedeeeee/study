@@ -12,6 +12,8 @@ Redis의 동작 원리와 사용법을 서버 한 대 → 애플리케이션에�
    - String, Hash, List, Set, Sorted Set의 쓰임과 내부 구조, 만료시간, 자료구조 고르는 법, 시간복잡도와 큰 키 문제를 정리한다.
 3. [키는 언제 사라질까?](ttl-and-eviction.md)
    - TTL 확인과 TTL이 사라지는 경우, lazy·active 삭제, `maxmemory`, 축출 정책(LRU, LFU)과 상황별 정책 고르는 법을 정리한다.
+4. [캐시는 어떻게 붙일까?](caching-strategies.md)
+   - Cache-aside와 Spring 캐시 어노테이션, 캐시를 지우는 이유와 순서, 커밋 후 삭제(`AFTER_COMMIT`), Write-through·Write-behind, 캐시 스탬피드와 상황별 대책을 정리한다.
 
 ## 공부 계획
 
@@ -25,7 +27,7 @@ Redis의 동작 원리와 사용법을 서버 한 대 → 애플리케이션에�
 
 **Part 2. 애플리케이션에서 쓰기**
 
-- [ ] 4. 캐시는 어떻게 붙일까? — Cache-aside, Write-through, DB와 캐시의 정합성, 캐시 스탬피드
+- [x] 4. 캐시는 어떻게 붙일까? — Cache-aside, Write-through, DB와 캐시의 정합성, 캐시 스탬피드
 - [ ] 5. 여러 요청이 동시에 오면? — 원자성, `MULTI/EXEC`, Lua 스크립트, 분산 락, 요청 수 제한
 - [ ] 6. 메시지 전달에도 쓸 수 있을까? — Pub/Sub와 Streams, Kafka와 비교
 

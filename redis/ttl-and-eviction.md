@@ -1,6 +1,6 @@
 # 키는 언제 사라질까?
 
-[목차](README.md) · [이전: 자료구조는 언제 무엇을 쓸까?](data-structures.md)
+[목차](README.md) · [이전: 자료구조는 언제 무엇을 쓸까?](data-structures.md) · [다음: 캐시는 어떻게 붙일까?](caching-strategies.md)
 
 ## 다루는 범위
 
