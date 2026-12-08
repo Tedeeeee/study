@@ -16,6 +16,8 @@ Redis의 동작 원리와 사용법을 서버 한 대 → 애플리케이션에�
    - Cache-aside와 Spring 캐시 어노테이션, 캐시를 지우는 이유와 순서, 커밋 후 삭제(`AFTER_COMMIT`), Write-through·Write-behind, 캐시 스탬피드와 상황별 대책을 정리한다.
 5. [여러 요청이 동시에 오면?](atomicity-and-locks.md)
    - 명령 묶기와 원자성, `MULTI/EXEC`와 Lua 비교, `SET NX EX` 분산 락과 안전하게 푸는 법, Redisson watchdog과 `leaseTime`, 요청 수 제한(fixed·sliding window)을 정리한다.
+6. [메시지 전달에도 쓸 수 있을까?](pubsub-and-streams.md)
+   - Pub/Sub의 동작과 한계, Streams와 Consumer Group·`XACK`, 처리 중 죽은 메시지 재처리, Kafka·RabbitMQ와 비교, 큐로 Redis를 쓸 때의 판단 기준을 정리한다.
 
 ## 공부 계획
 
@@ -31,7 +33,7 @@ Redis의 동작 원리와 사용법을 서버 한 대 → 애플리케이션에�
 
 - [x] 4. 캐시는 어떻게 붙일까? — Cache-aside, Write-through, DB와 캐시의 정합성, 캐시 스탬피드
 - [x] 5. 여러 요청이 동시에 오면? — 원자성, `MULTI/EXEC`, Lua 스크립트, 분산 락, 요청 수 제한
-- [ ] 6. 메시지 전달에도 쓸 수 있을까? — Pub/Sub와 Streams, Kafka와 비교
+- [x] 6. 메시지 전달에도 쓸 수 있을까? — Pub/Sub와 Streams, Kafka와 비교
 
 **Part 3. 운영하기**
 
