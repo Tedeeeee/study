@@ -13,6 +13,7 @@
 - ### [Database](database/)
 
   - [인덱스는 어떻게 100만 건에서 몇 장만 읽고 찾을까?](database/index-btree.md)
+  - [인덱스로 찾은 다음, 테이블에서는 행을 어떻게 가져올까?](database/index-table-lookup.md)
 
 ## 📌 Language
 
