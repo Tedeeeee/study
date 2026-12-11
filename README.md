@@ -12,6 +12,8 @@
 
 - ### [Database](database/)
 
+  - [인덱스는 어떻게 100만 건에서 몇 장만 읽고 찾을까?](database/index-btree.md)
+
 ## 📌 Language
 
 - ### [Java](java/)
