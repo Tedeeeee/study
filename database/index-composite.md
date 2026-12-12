@@ -1,6 +1,6 @@
 # 복합 인덱스는 컬럼 순서에 따라 무엇이 달라질까?
 
-[목차](README.md) · [이전: 인덱스로 찾은 다음, 테이블에서는 행을 어떻게 가져올까?](index-table-lookup.md)
+[목차](README.md) · [이전: 인덱스로 찾은 다음, 테이블에서는 행을 어떻게 가져올까?](index-table-lookup.md) · [다음: 인덱스가 있는데도 안 타는 건 언제이고, EXPLAIN에서 어떻게 확인할까?](index-explain.md)
 
 ## 다루는 범위
 

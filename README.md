@@ -15,6 +15,7 @@
   - [인덱스는 어떻게 100만 건에서 몇 장만 읽고 찾을까?](database/index-btree.md)
   - [인덱스로 찾은 다음, 테이블에서는 행을 어떻게 가져올까?](database/index-table-lookup.md)
   - [복합 인덱스는 컬럼 순서에 따라 무엇이 달라질까?](database/index-composite.md)
+  - [인덱스가 있는데도 안 타는 건 언제이고, EXPLAIN에서 어떻게 확인할까?](database/index-explain.md)
 
 ## 📌 Language
 
