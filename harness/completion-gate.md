@@ -202,6 +202,22 @@ Stop 훅(완료 게이트)
 - 처음부터 33개 시점을 다 열지 않고 핵심 4개 시점(`SessionStart`, `PreToolUse`, `PostToolUse`, `Stop`)으로 시작한다.
 - 에이전트가 혼자 풀 수 없는 문제(DB 미실행, 환경 변수 누락, 모순된 요구사항 등)로 같은 게이트나 오류가 **연속 N회(예: 3회)** 막히면, 무한 루프 대신 즉시 상태를 `Working → Needs You`로 바꾸고 실패 사유와 시도 이력을 요약해 사람에게 넘긴다.
 
+### 7. "말"과 "관측된 증거"의 분리, 그리고 증거 장부 위조 차단 (`oh-my-hermes` 보강)
+
+`oh-my-hermes`(커밋 `d0a7e7be`)는 완료 게이트를 단순 `Stop` 검사 한 번으로 끝내지 않고, **"말로 한 완료 선언"과 "실제로 관측된 증거"를 시스템 구조에서 완전히 갈라놓는다.**
+
+**① `prepared`(송장 출력) ≠ `observed`(배송 도착 사진) (`docs/HARNESS_QUALITY.md`)**
+
+- 택배 송장을 뽑았다고 배송 완료가 아니듯, 계획서나 코드 수정(`prepared`)만으로 완료를 인정하지 않는다.
+- 상태판에 증거 사다리(`evidence_ladder`)를 두고, 실제 실행과 테스트·리뷰 통과가 **관측된 런타임 기록(`observed`)**으로 들어오기 전에는 AI가 아무리 "끝났다"고 말해도 `Test · verified` 단계로 올라가지 않는다.
+- `src/plugin_bundle/omh/local_long_horizon.py`는 세션의 마지막 테스트가 실패(`last_test_failed`)한 뒤 통과한 재실행 기록이 없는데 AI가 최종 답변에 *"완료/고쳤습니다/done/fixed"*라고 쓰면(단, 실패를 솔직히 보고한 경우 제외) 자동으로 **거짓 완료 교정 경고문**을 덧붙인다.
+
+**② 시험 치는 사람(AI) ≠ 채점표 적는 사람(하네스 코드) (`src/plugin_bundle/omh/evidence_store_guard.py`)**
+
+- **구멍**: 하네스가 테스트 통과 기록, 웹 조회 영수증, 위임 기록 같은 **증거 장부**를 로컬 JSON 파일로 저장해 두는데, AI도 `write_file`·`patch`를 들고 있어 그 파일에 직접 `"통과함"` 한 줄을 써 버리면 바이트 단위로 진짜 증거와 구분이 안 된다.
+- **해법**: 하네스 자신은 Python 코드로 직접 파일을 쓰고 AI용 도구를 거치지 않는다. 따라서 **`pre_tool_call` 문지기**에서 증거 폴더(`runtime/runs/`, `runtime/kanban_dag_evidence/`, `runtime/research_receipts/`, `runtime/delegation/`, `runtime/dag/` 등)로 향하는 AI의 모든 `write_file`·`patch`를 차단한다(심볼릭 링크 우회까지 `realpath`와 논리 경로 둘 다 검사).
+- 즉, AI가 테스트를 작성·실행 요청하는 것(시험 치기)은 허용하지만, **통과 여부를 판정해 증거 장부에 적는 것(채점표 작성)**은 오직 하네스 코드만 하게 권한을 분리한다.
+
 ## 헷갈렸던 점
 
 | 처음의 생각 | 정리한 내용 |
@@ -216,6 +232,8 @@ Stop 훅(완료 게이트)
 | 오타나 모호한 입력은 AI가 잘 알아듣는데 왜 평가 케이스로 넣나 | 오타 자체보다, 모호하거나 모순된 요청이 들어왔을 때 되묻지 않고 제멋대로 추측해 위험한 도구를 실행하는지 검증하기 위해서다(특히 작은 모델로 바꿀 때 먼저 깨진다). |
 | Claude Code는 시작할 때마다 33개 훅 시점을 다 실행하나 | 33개는 훅을 걸 수 있게 열어 둔 이벤트 종류의 수이고, 실제로는 사용자가 등록한 훅만 실행된다. 직접 만들 때는 핵심 4개(`SessionStart`, `PreToolUse`, `PostToolUse`, `Stop`)로 충분하다. |
 | 게이트는 작업 결과물만 검사하는 것 아닌가 | 에이전트가 만든 **결과물**을 막는 완료 게이트(8장)와, 우리가 만든 **에이전트 자체**를 검증하는 배포 게이트(CH 9)는 대상이 엄연히 다르다. FIT은 에이전트 자체를 만드는 프로젝트라 두 층을 분리해 검증해야 한다. |
+| 문지기가 AI의 테스트 작업 자체를 막아 버리는 건가 | 테스트 코드 작성이나 `pytest` 실행 요청(시험 치기)은 허용한다. 문지기가 막는 건 테스트 결과가 저장되는 **하네스의 증거 장부 파일(채점표)**을 AI가 `write_file`/`patch`로 직접 수정하려는 행위다. |
+| 테스트 결과를 왜 굳이 파일(문서)로 저장하나 | 대화가 길어져 책상이 압축되거나 세션이 바뀌어도 실제로 통과했는지 재확인해야 하고, 상태판과 다음 단계가 AI의 말이 아니라 그 증거 파일을 직접 읽고 판단하기 때문이다. |
 
 ### 확인 문제와 내 답
 
@@ -248,8 +266,10 @@ Stop 훅(완료 게이트)
 - [SWE-agent/mini-swe-agent (GitHub)](https://github.com/SWE-agent/mini-swe-agent)
 - 인프런 — 『AI 에이전트 엔지니어링』 PART 3 CHAPTER 9 (검증 및 측정)
 - [with-hide/hide (GitHub)](https://github.com/with-hide/hide)
+- [rlaope/oh-my-hermes (GitHub)](https://github.com/rlaope/oh-my-hermes) (`d0a7e7be`, 2026-12-15) — `docs/HARNESS_QUALITY.md`, `src/plugin_bundle/omh/local_long_horizon.py`, `src/plugin_bundle/omh/evidence_store_guard.py`
 
 ## 정리 이력
 
 - 2026-11-28: Claude와의 학습 대화와 확인 문제를 바탕으로 정리했다.
 - 2026-12-09: 인프런 『AI 에이전트 엔지니어링』 CH 9 및 Hide 관점으로 에이전트 자체 vs 결과물 2층 검증, 다층 평가 체제, 살아있는 명세서(평가 세트) 검수 기준, FIT 최소 4훅 및 `Needs You` 에스컬레이션 설계를 보강했다.
+- 2026-12-16: `oh-my-hermes` 코드 분석을 바탕으로 `prepared` vs `observed` 증거 사다리, 테스트 실패 후 거짓 완료 탐지, `evidence_store_guard` 증거 장부 위조 차단을 보강했다.
