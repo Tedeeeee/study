@@ -206,6 +206,17 @@ Cognition 글(2025-06)은 Claude Code 서브 에이전트가 메인과 동시에
    ```
    DB에 상태가 남으므로 실패 노드만 새 컨텍스트로 재실행할 수 있고, 앱을 껐다 켜도 마지막 상태에서 그대로 이어 갈 수 있다.
 
+### 8. 병렬 에이전트 충돌을 "약속"이 아닌 "코드"로 막기 (`oh-my-hermes` 보강)
+
+`oh-my-hermes`(커밋 `d0a7e7be`, `src/plugin_bundle/omh/dag_scope_guard.py`)는 병렬 작업자끼리 남의 파일을 덮어쓰는 충돌을 프롬프트 약속에 맡기지 않고 **2중 잠금**으로 강제한다.
+
+1. **1차 잠금 — 출발 전 설계도 검사 (`omh_dag define`)**: 작업 그래프(DAG)를 정의할 때, 동시에 도는 두 노드의 쓰기 범위(`write_scope`)가 한 파일이라도 겹치면 실행 자체를 거부한다. 겹치는 파일은 반드시 순서(의존성 화살표)를 정해 차례로 돌리게 한다.
+2. **2차 잠금 — 실행 중 `pre_tool_call` 문지기 (`dag_scope_guard.py`)**: 출발한 뒤에도 각 작업자가 `write_file`·`patch`를 호출할 때마다 문지기가 담당 구역을 확인해, 자기 `write_scope` 밖의 파일에 손을 대면 실행 직전에 차단한다.
+3. **실전 디테일 2가지**:
+   - **검사자(`read_only`) 전면 쓰기 차단**: 리뷰·검증 노드가 버그를 발견했다고 코드를 슬쩍 고치는 걸 막기 위해 워크스페이스 수정은 전부 차단하고, 자기 보고서(`handoff.md`) 딱 하나만 쓰게 허용한다(수리는 별도 수리 노드가 담당).
+   - **손자 에이전트까지 범위 상속**: 작업자가 자기 밑에 하위 에이전트를 새로 띄워 우회하려 해도 가장 바깥쪽 부모 노드의 쓰기 범위가 그대로 상속돼 똑같이 묶인다.
+4. **장부 구조와 보호**: 문지기가 각 세션의 담당 범위를 알기 위해 하네스 내부에 **DAG 작업표(`runtime/dag/`)**와 **위임 장부(`runtime/delegation/`)** JSON을 둔다. 이 파일들은 AI 책상(컨텍스트)에 올리지 않아 토큰 비용이 0원이며, 8장의 `evidence_store_guard`로 AI 쓰기를 막아 두어 AI가 자기 담당 구역을 임의로 고치지 못한다.
+
 ## 헷갈렸던 점
 
 | 처음의 생각 | 정리한 내용 |
@@ -220,6 +231,8 @@ Cognition 글(2025-06)은 Claude Code 서브 에이전트가 메인과 동시에
 | 실행 패턴 4가지(반사형·ReAct·계획 후 실행·성찰형)는 하나만 고르는 건가, 하나의 흐름인가 | 둘 다 맞다. 작은 일엔 하나만 고르고, 큰 시스템(FIT·Hide)에서는 `반사형 라우팅 → Planner → ReAct 워커 → 리뷰어`처럼 한 흐름으로 조합한다. |
 | 전문화는 전혀 다른 프로젝트(투자 봇·강의 봇)를 따로 돌리는 얘기 아닌가 | 같은 개발 프로젝트 하나 안에서도 탐색(읽기 전용)·구현(읽기·쓰기·테스트)·리뷰(읽기·검사 전용)로 도구를 최소한으로 쪼개는 게 정석이다. |
 | 작업 노드 간 의존성 조건은 누가 세팅하나 | 중앙 관리자 에이전트가 노드·담당자·의존성 초안을 설계하고 사람이 Gate 1에서 승인하면, DB(SQLite)에 저장한 뒤 순수 코드(상태 머신)가 그 화살표대로 기계적으로 실행한다. |
+| 각자 어느 범위를 작업 중인지 문지기가 알려면 또 문서가 필요하지 않나 | 맞다. DAG 작업표(`runtime/dag/`)와 위임 장부(`runtime/delegation/`) JSON이 필요하다. 다만 AI 책상(컨텍스트)에 올리는 문서가 아니라 하네스 코드끼리만 보는 내부 DB 같은 상태 파일이고, `evidence_store_guard`로 AI 수정도 잠가 둔다. |
+| 테스트 장부, 멀티 에이전트 장부 등 하네스 장부가 꽤 많이 필요해 보인다 | 맞다. 백엔드 서버가 커지며 테이블이 늘듯 신뢰성 있는 기능마다 하네스 전용 상태 장부가 생긴다. 다만 작은 하네스를 만들 때는 실제로 넣을 기능의 장부만 두면 된다. |
 
 ### 확인 문제와 내 답
 
@@ -260,8 +273,10 @@ Cognition 글(2025-06)은 Claude Code 서브 에이전트가 메인과 동시에
 - [openai/codex — multi_agent_instructions.rs (GitHub)](https://github.com/openai/codex/blob/main/codex-rs/prompts/src/multi_agent_instructions.rs)
 - 인프런 — 『AI 에이전트 엔지니어링』 PART 2 CHAPTER 5 (오케스트레이션) · CHAPTER 8 (단일 에이전트에서 멀티 에이전트로)
 - [with-hide/hide (GitHub)](https://github.com/with-hide/hide)
+- [rlaope/oh-my-hermes (GitHub)](https://github.com/rlaope/oh-my-hermes) (`d0a7e7be`, 2026-12-15) — `src/plugin_bundle/omh/dag_scope_guard.py`, `src/plugin_bundle/omh/evidence_store_guard.py`
 
 ## 정리 이력
 
 - 2026-11-28: Claude와의 학습 대화와 확인 문제를 바탕으로 정리했다.
 - 2026-12-09: 인프런 『AI 에이전트 엔지니어링』 CH 5·CH 8 및 Hide 관점으로 오케스트레이션 패턴·토폴로지, 개발 내 역할 전문화, 관리자 중심+액터-크리틱 조합, 공통 어댑터·SQLite Mission DAG 상태 머신 설계를 보강했다.
+- 2026-12-16: `oh-my-hermes` 코드 분석을 바탕으로 DAG 쓰기 범위 2중 잠금(`omh_dag define` + `dag_scope_guard`), `read_only` 검증 노드 쓰기 차단, 손자 에이전트 범위 상속과 내부 장부 보호를 보강했다.
