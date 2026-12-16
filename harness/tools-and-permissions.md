@@ -216,6 +216,14 @@ tool_use 수신
 4. **외부 데이터·도구 경계**: 외부 텍스트는 참고 데이터로 구분하되, 읽은 직후 위험 도구는 하네스 코드가 한 번 더 차단. 외부 스킬·MCP는 직접 확인 후 등록.
 5. **전수 로깅**: 모든 도구 호출을 빠짐없이 기록해 보안 감사·디버깅·모니터링·평가의 발판으로 삼는다.
 
+### 7. 실패한 도구 결과의 초경량 복구 힌트 (`oh-my-hermes` 보강)
+
+2절에서 본 *"고칠 방법을 알려 주는 오류 메시지"*를 `oh-my-hermes`(커밋 `d0a7e7be`, `src/plugin_bundle/omh/local_patch_recovery.py`)는 **응답 가공 필터(`transform_tool_result` 훅, Spring의 `ResponseBodyAdvice` 역할)**로 한 단계 더 밀어붙인다.
+
+- **문제**: AI가 `patch(old_string, new_string)`로 파일을 고칠 때 공백이나 변수명 끝자리 하나를 틀리면, 보통 하네스는 `"old_string not found"`만 돌려준다. 그러면 AI는 어디가 틀렸는지 몰라 비슷한 `patch`를 또 던지거나 파일을 처음부터 다시 읽으며 턴과 토큰을 낭비한다.
+- **1차 실패 복구 (초경량 로컬 검색)**: 원래 에러는 그대로 두되, 하네스가 디스크의 실제 파일을 열어 파이썬 `difflib`로 `old_string`과 가장 비슷한 구간을 `줄번호|내용` 형태로 찾아 에러 뒤에 딱 붙여 준다. 벡터 DB 없이 에러가 난 순간 딱 그 파일 하나에서만 RAG의 R(검색)을 비용 0원으로 한 번 돌리는 셈이다. AI는 `read_file` 턴을 아끼고 바로 다음 턴에 정확한 줄을 복사해 고친다.
+- **2회 연속 실패 시 전략 전환 (`ESCALATION_THRESHOLD = 2`)**: 같은 파일에서 2번 연속 `patch`가 실패하면 *"더 찍지 말고 `read_file`로 구간을 직접 읽거나 작은 파일이면 `write_file`로 덮어써라"*라는 대안 힌트를 추가로 붙여 준다. 한 번 성공하면 연속 실패 카운트는 초기화된다.
+
 ## 헷갈렸던 점
 
 | 처음의 생각 | 정리한 내용 |
@@ -235,6 +243,7 @@ tool_use 수신
 - **AI가 테스트 코드를 고칠 수 있는 게 왜 문제인가?** 그 자체가 아니라, AI가 쓴 코드가 묻지 않고 실행되는 통로(`npm test` 허용)를 타고 바로 실행되는 조합이 문제다.
 - **도구 선택이 불확실할 때 Jev 같은 System One 모델을 쓰면 어떨까?** 일반 생성형 LLM이 아니라 상태→타입 있는 선택·확률만 단일 패스로 뽑는 "스마트 `switch` 문"이라, 도구 라우팅·위험 명령 분류·관제실 상태 판별(`Needs You`)에 아주 잘 맞는다. 실제 인자 생성과 코드 작성은 메인 LLM이 맡는다.
 - **간접 프롬프트 인젝션은 SQL Injection과 비슷한가?** 원리가 같다. 데이터가 명령 자리에 섞여 실행되는 문제인데, LLM은 파라미터 바인딩처럼 완벽 분리가 안 되므로 외부 데이터를 읽은 뒤 위험 도구 실행을 하네스 코드(권한·샌드박스)로 한 번 더 막아야 한다.
+- **`patch` 실패 시 비슷한 줄을 찾아 붙여 주는 건 RAG의 R(검색) 작업을 한 번 하는 건가?** 맞다. 다만 임베딩·벡터 DB 같은 무거운 검색이 아니라, AI가 방금 고치려던 그 파일 하나 안에서 문자열 유사도(`difflib`)로 몇 줄만 쏙 뽑아 붙여 주는 비용 0원짜리 초미니 로컬 검색이다.
 
 ## 예제와 확인 결과
 
@@ -279,8 +288,10 @@ node is /c/Program Files/nodejs/node
 - [SWE-agent/mini-swe-agent (GitHub)](https://github.com/SWE-agent/mini-swe-agent)
 - 인프런 — 『AI 에이전트 엔지니어링』 PART 2 CHAPTER 4 (도구) · PART 3 CHAPTER 12 (에이전틱 시스템 보안)
 - [GeekNews — TypeSafe AI 'Jev' (System One 모델)](https://news.hada.io/topic?id=33930)
+- [rlaope/oh-my-hermes (GitHub)](https://github.com/rlaope/oh-my-hermes) (`d0a7e7be`, 2026-12-15) — `src/plugin_bundle/omh/local_patch_recovery.py`
 
 ## 정리 이력
 
 - 2026-11-27: Claude와의 학습 대화와 복습을 바탕으로 정리했다. 셸 명령 확인 결과는 직접 실행한 것이다.
 - 2026-12-09: 인프런 『AI 에이전트 엔지니어링』 CH 4·CH 12 및 Jev(System One) 관점으로 도구 실행 복원력 파이프라인, 간접 인젝션·공급망·알림 피로 위협, FIT 실전 도구·보안 체크리스트를 보강했다.
+- 2026-12-16: `oh-my-hermes` 코드 분석을 바탕으로 `patch` 실패 시 `transform_tool_result` 초경량 유사 줄 복구 힌트와 2회 연속 실패 전략 전환을 보강했다.
