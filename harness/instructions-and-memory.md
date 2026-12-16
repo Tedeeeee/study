@@ -285,6 +285,24 @@ Codex의 AGENTS.md도 시스템 칸이 아니라 사용자 메시지로 들어�
 - **아래층 (작은 하네스 — 단기 메모리)**: `append-only` 배열(프롬프트 캐시 보존), 긴 도구 출력 자르기, 시작 시 `AGENTS.md`·메모리 목차 주입, 창이 찰 때 요약 압축(RAG 없음).
 - **위층 (관제실 — 장기·공용 메모리)**: 원본 로그는 JSONL/SQLite 창고에 보관, 핵심 결정만 마크다운 메모리 카드로 추출해 벤더와 무관하게 주입, UI에서 사람이 직접 편집·삭제, 세션이 쌓이면 SQLite FTS(BM25) 통합 검색 추가.
 
+### 9. 프롬프트 캐시 방어와 2단 메모리 구조 (`oh-my-hermes` 보강)
+
+`rlaope/oh-my-hermes`(커밋 `d0a7e7be`, 2026-12-15)는 책상(컨텍스트 창)을 최대한 가볍게 유지하고 프롬프트 캐시를 지키기 위해 두 가지 실전 장치를 코드로 구현한다.
+
+**① 프롬프트 캐시 방어: 꼬리(tail) 주입과 `cold` vs `churn` 분해**
+
+- **런타임 가드는 책상 맨 뒤(tail)에만 붙인다 (`docs/LOCAL-MODELS.md`)**: 같은 툴콜 3회 반복, 테스트 실패, 컨텍스트 75% 초과 같은 경고(`[OMH local guard]`)를 시스템 프롬프트(책상 맨 앞)에 넣으면 앞부분이 바뀌어 뒤쪽 캐시가 전부 깨진다. 그래서 경고는 다음 요청의 맨 뒤에만 붙이고, 정상 세션일 때는 0글자로 아무것도 붙이지 않는다.
+- **`cold` vs `churn` 캐시 깨짐 분석 (`docs/PROMPT-CACHE.md`)**: `omh cache`는 캐시 쓰기를 둘로 갈라 진단한다. Redis 캐시에서 TTL 만료와 코드 버그로 인한 키 변동을 가르는 것과 같다.
+  - **`cold` (자연 만료)**: 직전 호출 후 1시간(캐시 TTL)이 지나 자연 만료된 것.
+  - **`churn` (내가 깬 것)**: 1시간 안에 다시 돌았는데 `system_prompt_hash`가 달라져 깨진 것(고칠 수 있는 하네스 버그). 연속된 두 시스템 프롬프트에서 **맨 처음 달라진 한 줄**(예: 현재 시각 타임스탬프, 매 턴 변하는 메모리 헤더)까지 diff로 찍어 준다.
+
+**② 메모리 입구 심사와 Closet(책상) / Drawer(서랍) 2단 분리 (`docs/MEMORY.md`)**
+
+- **입구 심사 (`memory_admission`)**: 아무것도 조용히 기억하지 않는다. 후보마다 승인(`keep`)·거절(`refuse`)·보류(`defer`) 판정과 이유를 남기고, API 키·비밀번호 같은 민감정보가 섞이면 쓰기 전에 차단한다. `개인 전역 / 프로젝트 / 스레드` 범위(scope)와 주체(principal)를 분리해 공유 채팅에 개인 기억이 새지 않게 막는다.
+- **Closet / Drawer 2단 로딩 (`src/plugin_bundle/omh/memory_drawer.py`)**: 백엔드 게시판의 **목록 조회 API / 상세 조회 API**와 같은 구조다.
+  - **책상 위 (`Closet`, 최대 500자 요약)**: 세션 시작 시 관련도 높은 기억만 골라 500자 이내 요약으로 토큰 예산에 맞게 잘라 책상에 올린다.
+  - **서랍 속 (`Drawer`, 최대 8,000자 원문)**: 긴 원문은 서랍 파일에 보관하고, AI가 요약을 보고 상세가 꼭 필요할 때만 `omh_memory(action="read", verbatim=True)` 도구로 그 한 건만 꺼내 읽는다.
+
 ## 헷갈렸던 점
 
 | 처음의 생각 | 정리한 내용 |
@@ -348,8 +366,10 @@ Codex의 AGENTS.md도 시스템 칸이 아니라 사용자 메시지로 들어�
 - [Hermes Agent — Memory](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory)
 - 인프런 — 『AI 에이전트 엔지니어링』 PART 2 CHAPTER 6 (지식과 메모리)
 - [with-hide/hide (GitHub)](https://github.com/with-hide/hide)
+- [rlaope/oh-my-hermes (GitHub)](https://github.com/rlaope/oh-my-hermes) (`d0a7e7be`, 2026-12-15) — `docs/PROMPT-CACHE.md`, `docs/LOCAL-MODELS.md`, `docs/MEMORY.md`, `src/plugin_bundle/omh/memory_drawer.py`
 
 ## 정리 이력
 
 - 2026-11-25: Claude와의 학습 대화를 바탕으로 정리했다. 요청당 입력 토큰은 실제 세션 기록에서 확인했다. 문제 풀이 없이 진행한 장이다.
 - 2026-12-09: 인프런 『AI 에이전트 엔지니어링』 CH 6 및 `with-hide/hide` 관점으로 지식 vs 메모리, 검색 스펙트럼, 경험 메모리·노트 작성 기법(LLM Wiki), 멀티 에이전트 공용 메모리와 FIT 2층 메모리 설계를 보강했다.
+- 2026-12-16: `oh-my-hermes` 코드 분석을 바탕으로 프롬프트 캐시 방어(tail 가드, `cold` vs `churn`)와 메모리 입구 심사·Closet/Drawer 2단 구조를 보강했다.
