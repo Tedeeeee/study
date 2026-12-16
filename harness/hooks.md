@@ -260,6 +260,21 @@ AI가 중간에 여러 번 쓰여도 어디서 무슨 판단을 할지를 코드
 
 실제로는 둘을 섞는다. 워크플로 안에 에이전트 단계를 두기도 하고, 에이전트 안에 코드로 정한 관문을 두기도 한다. Claude Code는 에이전트이고, 우리가 거는 훅은 그 위에 얹는 "코드로 정해 둔 관문"이다. "정할 수 있는 건 코드로 강제하고, 애매한 판단만 AI에게 맡긴다"는 생각이 바로 이 섞기다.
 
+### 9. 금지 규칙을 책상에서 "문지기 수첩"으로 옮기기 (`oh-my-hermes` 보강)
+
+`oh-my-hermes`(커밋 `d0a7e7be`, `src/plugin_bundle/omh/toolcall_rules.py`, `docs/TOOLCALL-RULES.md`)는 금지 규칙을 `CLAUDE.md`(책상 위)에 잔뜩 올려 두지 않고, **`pre_tool_call` 시점의 문지기(훅 코드)가 들고 있는 수첩(`toolcall-rules.json`)**으로 빼낸다.
+
+- **핵심 원리 (토큰 0원 센서 + 자가수정)**:
+  - 평소 규칙을 안 어길 때는 수첩 내용이 책상에 한 글자도 안 올라가므로 **토큰 비용이 0원**이고 책상이 깨끗하게 유지된다.
+  - AI가 금지된 패턴(`Box::leak`, `git push` 등)으로 도구 요청서를 내면, `AI 요청 → [문지기: pre_tool_call] → 도구 실행` 사이 길목에서 문지기가 실행 직전에 차단(`block`)하고, **해당 규칙 쪽지 딱 1장만 `tool_result`로 책상에 올려** AI가 다음 턴에 스스로 방식을 고치게 유도한다.
+  - 백엔드로 치면 **Tomcat의 고정된 요청 파이프라인에 Spring이 Security Filter를 끼워 넣어 Controller 실행 전에 `403`으로 막는 구조**와 같다. 에이전트 본체나 모델 머릿속을 직접 못 고치니, 본체가 열어 둔 시점에 필터(훅)를 끼워 제어권을 잡는 것이다.
+  - 문자열로 딱 떨어지는 규칙은 정규식 문지기(비용 0원·즉시)로 막고, 문맥을 읽어야 아는 의미적 위반은 Jev 같은 비생성 판단 모델(추론형 문지기)과 조합할 수 있다.
+
+- **실전에서 터지는 함정 3가지와 해법 (`toolcall_rules.py`)**:
+  1. **무한 차단 루프 (`repeat: "once"` 기본값)**: AI가 고치며 주석에 금지어를 썼다가 계속 막히는 무한 박치기를 막기 위해, 기본값은 **채팅 세션(`session_id`)당 1회만 발동**한다. 메모리 출석부 `_fired`에 `(session_id, rule.name)`을 기록해 두므로 같은 책상(세션)에서는 한 번 경고 쪽지를 올린 뒤 두 번 막지 않고, 새 채팅을 열면 새 `session_id`라 자연스럽게 다시 1회 감시된다. 절대 통과시키면 안 되는 규칙(`git push` 등)만 `"repeat": "always"`로 지정한다.
+  2. **무인 실행 보안 구멍 (`ask` → `block` 자동 강등)**: 사람에게 물어보는 `"effect": "ask"` 규칙이라도, 새벽 자동화나 서브에이전트처럼 답해 줄 사람이 없는 무인 세션(`escalation_can_reach_a_person == False`)에서는 자동 승인으로 뚫리지 않게 **무조건 `block`으로 강등**한다.
+  3. **문지기 성능·장애 방어**: 도구 호출마다 매번 도는 훅이므로 수첩 파일 캐시(`mtime_ns`, `size`), 검사 길이 상한(앞 20,000자), 폭주 정규식(`(a+)+` 등 ReDoS) 로드 거부, 수첩 오타 시 에이전트 전체를 죽이지 않고 해당 줄만 건너뛰는 `fail-open`을 적용한다.
+
 ## 헷갈렸던 점
 
 | 처음의 생각 | 정리한 내용 |
@@ -288,6 +303,9 @@ AI가 중간에 여러 번 쓰여도 어디서 무슨 판단을 할지를 코드
 - **MCP 도구 실행 전후에도 훅을 걸 수 있나?** 같은 도구라 Pre·Post 시점을 지나간다. matcher에 그 이름을 적으면 된다(문서 예시는 미확인).
 - **훅 스크립트 파일은 어디에 두나?** 팀 공유면 프로젝트의 `.claude/hooks/`, 개인이면 `~/.claude/hooks/`. 설정과 파일을 같이 올린다.
 - **메일이 오면 스스로 판단해 답장을 보내는 건 에이전트인가?** 판단이 글 내용까지면 워크플로, 다음에 무엇을 할지까지면 에이전트다.
+- **금지 규칙을 `CLAUDE.md`에서 빼면 AI는 도구 쓸 때 뭘 보고 막히나?** AI는 자기가 원래 아는 도구 목록을 보고 평소처럼 요청서를 낸다. 다만 `AI 요청 → [문지기] → 도구 실행` 사이 길목에 `pre_tool_call` 훅(문지기)이 서 있어 실행 직전에 차단하고, 그때서야 이유 쪽지 1장을 `tool_result`로 넘겨 준다.
+- **`repeat: "once"`의 "한 세션"은 한 번의 작업인가, 채팅 세션인가? 세션을 열 때 미리 세팅되나?** 채팅 창 하나(`session_id`)다. 미리 세팅하는 게 아니라 빈 출석부(`_fired = set()`)에 처음 걸릴 때 `(session_id, rule.name)`을 체크하는 방식이라, 새 채팅을 열면 새 `session_id`로 자연스럽게 다시 1회 적용된다.
+- **이 구조가 Tomcat Filter에 Spring Security Filter를 끼워 넣는 것과 비슷한가?** 정확히 같다. 본체(Tomcat)의 동작을 직접 못 고치니 본체가 열어 둔 시점에 우리가 만든 필터(훅)를 끼워 원하는 대로 제어한다.
 
 ### 확인 문제와 내 답
 
@@ -334,7 +352,9 @@ stderr만 파일로 받으면(2>reason.txt): 파일에 그 문장이 들어 있�
 - [Codex — MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
 - [Anthropic — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 - [Addy Osmani — Agent Harness Engineering](https://addyosmani.com/blog/agent-harness-engineering/)
+- [rlaope/oh-my-hermes (GitHub)](https://github.com/rlaope/oh-my-hermes) (`d0a7e7be`, 2026-12-15) — `src/plugin_bundle/omh/toolcall_rules.py`, `docs/TOOLCALL-RULES.md`
 
 ## 정리 이력
 
 - 2026-11-27: Claude와의 학습 대화, 실습, 확인 문제를 바탕으로 정리했다.
+- 2026-12-16: `oh-my-hermes` 코드 분석을 바탕으로 금지 규칙을 `pre_tool_call` 문지기 수첩으로 옮기는 설계와 실전 함정 3가지(`repeat: "once"`, 무인 실행 `block` 강등, 성능·ReDoS·`fail-open` 방어)를 보강했다.
