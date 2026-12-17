@@ -1,6 +1,6 @@
 # 꺼지면 데이터는 어떻게 될까?
 
-[목차](README.md) · [이전: 메시지 전달에도 쓸 수 있을까?](pubsub-and-streams.md)
+[목차](README.md) · [이전: 메시지 전달에도 쓸 수 있을까?](pubsub-and-streams.md) · [다음: 서버가 죽으면?](replication-and-sentinel.md)
 
 ## 다루는 범위
 
