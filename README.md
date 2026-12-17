@@ -92,6 +92,7 @@
   - [메시지 전달에도 쓸 수 있을까?](redis/pubsub-and-streams.md)
   - [꺼지면 데이터는 어떻게 될까?](redis/persistence.md)
   - [서버가 죽으면?](redis/replication-and-sentinel.md)
+  - [데이터가 서버 한 대를 넘으면?](redis/cluster.md)
 
 ## 📌 AI
 

@@ -22,6 +22,8 @@ Redis의 동작 원리와 사용법을 서버 한 대 → 애플리케이션에�
    - RDB와 AOF, AOF rewrite와 Redis 7 파일 구성, `appendfsync`와 기본 설정, `fork()`와 Copy-on-Write, 페이지 테이블, 두 방식 조합과 `maxmemory` 여유를 정리한다.
 8. [서버가 죽으면?](replication-and-sentinel.md)
    - 복제가 필요한 이유, master와 replica, 전체·부분 복사와 backlog, 비동기 복제와 `WAIT`·`min-replicas-to-write`, failover, Sentinel의 역할과 과반 투표, split-brain을 정리한다.
+9. [데이터가 서버 한 대를 넘으면?](cluster.md)
+   - Sentinel 구성과 Cluster 비교, cluster 모드, 해시 슬롯, `MOVED`와 슬롯 지도, `CROSSSLOT`과 해시 태그, 리샤딩과 `ASK`, failover와 master·replica 배치를 정리한다.
 
 ## 공부 계획
 
@@ -43,7 +45,7 @@ Redis의 동작 원리와 사용법을 서버 한 대 → 애플리케이션에�
 
 - [x] 7. 꺼지면 데이터는 어떻게 될까? — RDB와 AOF, fork와 Copy-on-Write
 - [x] 8. 서버가 죽으면? — 복제와 Sentinel
-- [ ] 9. 데이터가 서버 한 대를 넘으면? — Cluster와 해시 슬롯, 리샤딩, 멀티 키 명령의 제약
+- [x] 9. 데이터가 서버 한 대를 넘으면? — Cluster와 해시 슬롯, 리샤딩, 멀티 키 명령의 제약
 
 ## 기록 기준
 

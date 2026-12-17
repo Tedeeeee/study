@@ -1,6 +1,6 @@
 # 서버가 죽으면?
 
-[목차](README.md) · [이전: 꺼지면 데이터는 어떻게 될까?](persistence.md)
+[목차](README.md) · [이전: 꺼지면 데이터는 어떻게 될까?](persistence.md) · [다음: 데이터가 서버 한 대를 넘으면?](cluster.md)
 
 ## 다루는 범위
 
