@@ -94,6 +94,10 @@
   - [서버가 죽으면?](redis/replication-and-sentinel.md)
   - [데이터가 서버 한 대를 넘으면?](redis/cluster.md)
 
+- ### [Valkey](valkey/)
+
+  - [Valkey는 왜 생겼을까?](valkey/why-valkey.md)
+
 ## 📌 AI
 
 - ### [Harness](harness/)
