@@ -97,6 +97,7 @@
 - ### [Valkey](valkey/)
 
   - [Valkey는 왜 생겼을까?](valkey/why-valkey.md)
+  - [Redis와 무엇이 같을까?](valkey/redis-compatibility.md)
 
 ## 📌 AI
 

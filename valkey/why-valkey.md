@@ -1,6 +1,6 @@
 # Valkey는 왜 생겼을까?
 
-[목차](README.md)
+[목차](README.md) · [다음: Redis와 무엇이 같을까?](redis-compatibility.md)
 
 ## 다루는 범위
 

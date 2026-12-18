@@ -8,13 +8,15 @@ Valkey는 2024년 Redis 라이선스 변경 뒤 Redis 7.2.4에서 갈라져 나�
 
 1. [Valkey는 왜 생겼을까?](why-valkey.md)
    - Redis 라이선스 변경(RSALv2·SSPLv1)과 7.2.4에서의 포크, Linux Foundation 아래의 운영 방식, 버전 흐름, ElastiCache·배포판에서의 사용을 정리한다.
+2. [Redis와 무엇이 같을까?](redis-compatibility.md)
+   - 7.2까지 같은 부분과 갈라진 뒤 달라진 부분, Spring에서 Redis·Valkey 연결 비교, Lettuce·GLIDE의 역할을 정리한다.
 
 ## 공부 계획
 
 주제를 통과하면 체크하고, 노트를 위 "읽는 순서"에 올린다.
 
 - [x] 1. Valkey는 왜 생겼을까? — Redis 라이선스 변경, 포크, 누가 만드나
-- [ ] 2. Redis와 무엇이 같을까? — 명령·설정·클라이언트 호환, Spring에서 연결
+- [x] 2. Redis와 무엇이 같을까? — 명령·설정·클라이언트 호환, Spring에서 연결
 - [ ] 3. 싱글 스레드는 그대로일까? — 8.0 I/O 스레드 (Redis 1장과 연결)
 - [ ] 4. 메모리를 어떻게 아꼈을까? — 8.1 새 해시 테이블 (Redis 2장과 연결)
 - [ ] 5. 새로 생긴 명령은? — Hash 필드 만료, `DELIFEQ` (Redis 2장, 5장과 연결)
