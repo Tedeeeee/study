@@ -1,6 +1,6 @@
 # Redis와 무엇이 같을까?
 
-[목차](README.md) · [이전: Valkey는 왜 생겼을까?](why-valkey.md)
+[목차](README.md) · [이전: Valkey는 왜 생겼을까?](why-valkey.md) · [다음: 싱글 스레드는 그대로일까?](io-threads.md)
 
 ## 다루는 범위
 

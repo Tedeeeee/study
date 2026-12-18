@@ -98,6 +98,7 @@
 
   - [Valkey는 왜 생겼을까?](valkey/why-valkey.md)
   - [Redis와 무엇이 같을까?](valkey/redis-compatibility.md)
+  - [싱글 스레드는 그대로일까?](valkey/io-threads.md)
 
 ## 📌 AI
 
