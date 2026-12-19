@@ -56,6 +56,7 @@
   - [이미지는 어디에 어떻게 저장될까?](docker/registry-tag-digest.md)
   - [컨테이너 안의 데이터는 왜 사라질까?](docker/volume-and-mount.md)
   - [컨테이너는 어떻게 시작하고 끝날까?](docker/container-lifecycle.md)
+  - [컨테이너는 어떻게 자기만의 네트워크를 가질까?](docker/network-namespace-and-veth.md)
 
 - ### [Observability](observability/)
 
