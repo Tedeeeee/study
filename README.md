@@ -10,6 +10,8 @@
 
 - ### [Network](network/)
 
+  - [IP 주소는 컴퓨터의 어디에 붙을까?](network/ip-and-interface.md)
+
 - ### [Database](database/)
 
   - [인덱스는 어떻게 100만 건에서 몇 장만 읽고 찾을까?](database/index-btree.md)
