@@ -34,6 +34,10 @@
   - [리플렉션은 어떻게 어노테이션을 읽고 메서드를 부를까?](spring/reflection.md)
   - [AOP 프록시는 어떻게 @Transactional을 감쌀까?](spring/aop-proxy.md)
 
+- ### [JPA](jpa/)
+
+  - [영속성 컨텍스트는 무엇을 들고 있고, 같은 엔티티를 두 번 조회하면 왜 쿼리가 한 번만 나갈까?](jpa/persistence-context.md)
+
 ## 📌 DevOps
 
 - ### [Docker](docker/)
