@@ -38,6 +38,7 @@
 
   - [영속성 컨텍스트는 무엇을 들고 있고, 같은 엔티티를 두 번 조회하면 왜 쿼리가 한 번만 나갈까?](jpa/persistence-context.md)
   - [변경 감지는 UPDATE를 어떻게 만들고, flush는 언제 일어날까?](jpa/dirty-checking-and-flush.md)
+  - [지연 로딩은 프록시로 어떻게 동작하고, 트랜잭션 밖에서는 왜 예외가 날까?](jpa/lazy-loading.md)
 
 ## 📌 DevOps
 

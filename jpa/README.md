@@ -10,6 +10,8 @@ JPA가 객체와 DB 사이에서 무슨 일을 하는지 공부한다. 중심은
    - `EntityKey` → 엔티티의 Map, 1차 캐시와 동일성 보장(JPQL도 있던 객체를 돌려줌), 트랜잭션 하나에 하나, 준영속, EntityManager와 공유 EntityManager 프록시를 정리한다.
 2. [변경 감지는 UPDATE를 어떻게 만들고, flush는 언제 일어날까?](dirty-checking-and-flush.md)
    - 스냅샷과 변경 감지, flush와 commit, flush의 세 시점과 EntityManager를 거치는 쿼리, 쓰기 지연과 `IDENTITY`, `save()`의 persist·merge, `readOnly`를 정리한다.
+3. [지연 로딩은 프록시로 어떻게 동작하고, 트랜잭션 밖에서는 왜 예외가 날까?](lazy-loading.md)
+   - 1:N 매핑과 어노테이션 읽는 법, 기본 fetch 전략, 프록시와 `getId()`, 컬렉션의 `PersistentBag`, `LazyInitializationException`, OSIV와 커넥션, 트랜잭션이 스레드에 묶는 것을 정리한다.
 
 ## 공부 계획
 
@@ -19,7 +21,7 @@ JPA가 객체와 DB 사이에서 무슨 일을 하는지 공부한다. 중심은
 
 - [x] 1. 영속성 컨텍스트 — 무엇을 들고 있고 언제 생기고 사라지나, 1차 캐시와 동일성 보장
 - [x] 2. 변경 감지와 flush — 스냅샷 비교, 쓰기 지연, flush 시점과 `@Transactional` 커밋
-- [ ] 3. 지연 로딩 — 프록시가 동작하는 방식, 트랜잭션 밖의 `LazyInitializationException`, OSIV
+- [x] 3. 지연 로딩 — 프록시가 동작하는 방식, 트랜잭션 밖의 `LazyInitializationException`, OSIV
 - [ ] 4. N+1 — 생기는 이유, fetch join·`@EntityGraph`·batch size, 컬렉션 fetch join과 페이징
 
 ## 기록 기준
