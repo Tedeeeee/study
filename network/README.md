@@ -8,3 +8,5 @@
 
 1. [IP 주소는 컴퓨터의 어디에 붙을까?](ip-and-interface.md)
    - 패킷과 IP 주소, IP가 붙는 네트워크 인터페이스, loopback과 `localhost`, 커널이 받는 주소를 확인하는 과정을 정리한다. (도커 10번)
+2. [패킷은 어떤 길로 상대에게 갈까?](subnet-switch-gateway.md)
+   - 서브넷과 CIDR, 스위치와 MAC 주소·ARP, 게이트웨이, 라우팅 테이블, OSI 2계층과 3계층의 차이를 정리한다. (도커 11번)

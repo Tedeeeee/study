@@ -1,6 +1,6 @@
 # IP 주소는 컴퓨터의 어디에 붙을까?
 
-[목차](README.md) · [도커에서 이어지는 노트: 컨테이너는 어떻게 자기만의 네트워크를 가질까?](../docker/network-namespace-and-veth.md)
+[목차](README.md) · [다음: 패킷은 어떤 길로 상대에게 갈까?](subnet-switch-gateway.md) · [도커에서 이어지는 노트: 컨테이너는 어떻게 자기만의 네트워크를 가질까?](../docker/network-namespace-and-veth.md)
 
 ## 다루는 범위
 

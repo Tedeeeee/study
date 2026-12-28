@@ -11,6 +11,7 @@
 - ### [Network](network/)
 
   - [IP 주소는 컴퓨터의 어디에 붙을까?](network/ip-and-interface.md)
+  - [패킷은 어떤 길로 상대에게 갈까?](network/subnet-switch-gateway.md)
 
 - ### [Database](database/)
 
@@ -57,6 +58,7 @@
   - [컨테이너 안의 데이터는 왜 사라질까?](docker/volume-and-mount.md)
   - [컨테이너는 어떻게 시작하고 끝날까?](docker/container-lifecycle.md)
   - [컨테이너는 어떻게 자기만의 네트워크를 가질까?](docker/network-namespace-and-veth.md)
+  - [같은 호스트의 컨테이너끼리는 어떻게 통신할까?](docker/docker0-bridge.md)
 
 - ### [Observability](observability/)
 
