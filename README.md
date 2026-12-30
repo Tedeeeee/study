@@ -24,6 +24,8 @@
 
 - ### [Java](java/)
 
+  - [기다리는 동안 스레드는 무엇을 할까?](java/sync-async-blocking.md)
+
 ## 📌 Framework
 
 - ### [Spring](spring/)

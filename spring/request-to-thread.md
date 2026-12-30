@@ -145,7 +145,7 @@ server:
 
 - Java 21 가상 스레드(`spring.threads.virtual.enabled=true`)를 켜면 "요청 하나 = 스레드 하나"와 200개 제한은 어떻게 달라질까?
 - HTTP/2는 연결 하나에 여러 요청이 동시에 흐른다. 톰캣은 이걸 작업 스레드에 어떻게 나눌까?
-- Spring WebFlux(Netty)는 Node의 이벤트 루프와 어디가 같고 어디가 다를까?
+- Spring WebFlux(Netty)는 Node의 이벤트 루프와 어디가 같고 어디가 다를까? → [Java 1장](../java/sync-async-blocking.md)에서 정리했다.
 
 ## 참고 자료
 
