@@ -178,7 +178,7 @@ int onPreToolUse(Situation s) {                       // 설명용
 | 2 | "막아라"(일부러 막는 신호) | 행동을 막고 stderr를 이유로 AI에게 전달 | 403 Forbidden |
 | 1 등 그 밖 | 훅 스크립트가 고장났다 | 오류로 표시하고 행동은 그대로 진행 | 500 Internal Server Error |
 
-훅 스크립트에 버그가 있거나 실행 자체가 안 될 때 전부 "막아라"로 읽으면 훅 하나가 고장 나 AI가 아무것도 못 하게 되므로, 일부러 막는 것과 고장을 구분한다. 문서상 `onFailure: "block"`을 붙이면 고장일 때도 막게 바꿀 수 있다.
+훅 스크립트에 버그가 있거나 실행 자체가 안 될 때 전부 "막아라"로 읽으면 훅 하나가 고장 나 AI가 아무것도 못 하게 되므로, 일부러 막는 것과 고장을 구분한다. 문서상 `onFailure: "block"`을 붙이면 고장일 때도 막게 바꿀 수 있다. 다만 쓰기·삭제를 막는 보호용 훅은 문지기가 응답하지 못할 때 통과하면 위험하므로 `"onFailure": "block"`을 기본값으로 두는 편이 안전하다. 2026년 12월 말 X 제보(`@NeuralAlphaAI`, 2026-12-30, 공식 릴리스 노트 미확인)에 따르면 Claude Code 2.1.353·2.1.354에서 `mcp_tool` 훅 서버가 끊겼을 때 경우에 따라 차단하거나 재시도하는 등 동작이 갈렸다는 보고가 있었다.
 
 숫자 대신 종료 코드 0과 stdout의 JSON으로 답하면 더 세밀하게 할 수 있다.
 
@@ -353,8 +353,10 @@ stderr만 파일로 받으면(2>reason.txt): 파일에 그 문장이 들어 있�
 - [Anthropic — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 - [Addy Osmani — Agent Harness Engineering](https://addyosmani.com/blog/agent-harness-engineering/)
 - [rlaope/oh-my-hermes (GitHub)](https://github.com/rlaope/oh-my-hermes) (`d0a7e7be`, 2026-12-15) — `src/plugin_bundle/omh/toolcall_rules.py`, `docs/TOOLCALL-RULES.md`
+- [X @NeuralAlphaAI — mcp_tool 훅 onFailure: "block" (2026-12-30, 공식 릴리스 노트 미확인)](https://x.com/NeuralAlphaAI/status/2138407551004004518)
 
 ## 정리 이력
 
 - 2026-11-27: Claude와의 학습 대화, 실습, 확인 문제를 바탕으로 정리했다.
 - 2026-12-16: `oh-my-hermes` 코드 분석을 바탕으로 금지 규칙을 `pre_tool_call` 문지기 수첩으로 옮기는 설계와 실전 함정 3가지(`repeat: "once"`, 무인 실행 `block` 강등, 성능·ReDoS·`fail-open` 방어)를 보강했다.
+- 2026-12-31: 5절에 쓰기·삭제 보호용 훅은 `"onFailure": "block"`을 기본값으로 두는 편이 안전하다는 내용과, 2.1.353·2.1.354에서 `mcp_tool` 훅 서버가 끊겼을 때 동작이 갈렸다는 X 제보(공식 릴리스 노트 미확인)를 보강했다.

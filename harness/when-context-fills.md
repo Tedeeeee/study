@@ -65,7 +65,11 @@ Anthropic은 이걸 "attention budget"(주의력 예산)으로 설명한다. 모
 | 사라짐 | 대화로만 준 지시, 하위 폴더 CLAUDE.md, 특정 경로용 규칙(그 폴더를 다시 건드리면 다시 불러온다) |
 | 영향 없음 | 백그라운드 명령, 하위 에이전트 |
 
+스킬 본문 재첨부는 최근에 부른 것부터 채우고, 합쳐서 25,000토큰 한도를 넘으면 오래된 스킬부터 빠지고 큰 스킬은 아래부터 잘리므로, 반드시 지켜야 할 규칙은 `SKILL.md` 상단에 두는 편이 안전하다(`dev.to/redlex`, 2026-12-28).
+
 그래서 오래 지켜야 할 지시는 대화로 말하지 말고 파일로 옮긴다. `/compact 결제 로직 위주로`처럼 초점을 줄 수 있고, CLAUDE.md의 "Compact Instructions" 절로 압축 방식을 정해 둘 수도 있다. 자동 압축 시작 시점은 `/autocompact`로 바꾼다.
+
+**실측 참고(`max.nardit.com`, 2026-12-30, Opus 5.6).** 작은 프로젝트(파이썬 파일 4개와 테스트 파일 1개)에서 수동 `/compact` 뒤에 상수·함수명·"재무팀 요청 이유" 등 17개 항목이 얼마나 남는지 비교한 결과다(경우마다 5회). 지시가 없으면 수정한 파일은 잘 남았지만 읽기만 한 파일의 세부와 이유가 빠져 중앙값 11/17(9~13)만 남았다. `/compact` 뒤에 지시를 적거나 `PreCompact` 훅·`CLAUDE.md`의 `## Compact Instructions`로 남길 대상을 적으면 17/17이 유지됐다. 다만 작은 프로젝트의 수동 컴팩션 실험이라 자동 압축 환경에서는 별도 확인이 필요하다.
 
 압축하는 방식은 하네스마다 다르다.
 
@@ -142,6 +146,8 @@ Anthropic은 이걸 "attention budget"(주의력 예산)으로 설명한다. 모
 | 돌려주는 것 | 최종 보고서 하나 |
 
 Anthropic 글에 따르면 하위 에이전트는 탐색에 수만 토큰을 쓰고 1,000~2,000토큰짜리 요약만 돌려준다. Hermes(`tools/delegate_tool.py`)와 Codex도 같은 방식이다.
+
+**리뷰용은 fork가 아니라 새 창으로.** 리뷰용 하위 에이전트는 작성 대화를 그대로 물려받는 fork 방식 대신 맥락이 없는 새 창(fresh context)으로 띄워야 독립적으로 검토할 수 있다. Claude Code는 `CLAUDE_CODE_FORK_SUBAGENT=0`으로 자동 fork를 끌 수 있다(`dev.to/redlex`, 2026-12-28).
 
 | 대가 | 설명 |
 | --- | --- |
@@ -230,7 +236,7 @@ OpenAI 글은 저장소에 버전 관리되는 것만 에이전트가 볼 수 �
 
 - Claude Code의 자동 압축은 정확히 몇 토큰에서 시작할까? 문서에서 숫자를 확인하지 못했다.
 - Hermes 압축기는 앞과 뒤를 얼마나 지키고, 도구 출력을 어떤 순서로 줄일까?
-- `/compact`에 초점을 주면 요약본이 실제로 얼마나 달라질까?
+- `/compact`에 초점을 주면 요약본이 실제로 얼마나 달라질까? (→ 3절 `max.nardit.com` 실측 참고. 자동 압축 환경에서의 차이는 미확인)
 - 하위 에이전트를 쓴 게 직접 읽는 것보다 전체 토큰을 정말 아꼈을까, 더 썼을까?
 - CLAUDE.md를 짧게 줄였을 때 결과가 나아졌는지는 어떻게 잴까? (11장)
 
@@ -251,7 +257,10 @@ OpenAI 글은 저장소에 버전 관리되는 것만 에이전트가 볼 수 �
 - [Codex — Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 - [Hermes Agent — Architecture](https://hermes-agent.nousresearch.com/docs/developer-guide/architecture)
 - [Liu et al., Lost in the Middle: How Language Models Use Long Contexts (arXiv:2307.03172)](https://arxiv.org/abs/2307.03172)
+- [Claude Code compaction and Opus 5.6 — max.nardit.com (2026-12-30)](https://max.nardit.com/articles/claude-code-compaction-opus-5-6-check-your-sessions)
+- [Running Long, Persistent Work in Claude Code — DEV Community (2026-12-28)](https://dev.to/redlex/running-long-persistent-work-in-claude-code-goal-hooks-compaction-and-hard-caps-3gk6)
 
 ## 정리 이력
 
 - 2026-11-25: Claude와의 학습 대화를 바탕으로 정리했다. 창 크기와 하위 에이전트 토큰은 실제 세션 기록에서 확인했다. 문제 풀이 없이 진행한 장이다.
+- 2026-12-31: 3절에 스킬 본문 재첨부 한도와 `SKILL.md` 상단 배치(`dev.to/redlex`, 2026-12-28), Opus 5.6 수동 컴팩션 실측(`max.nardit.com`, 2026-12-30)을 보강하고, 6절에 리뷰용 하위 에이전트의 fork 주의를 추가했다.
