@@ -114,6 +114,10 @@
   - [Redis와 무엇이 같을까?](valkey/redis-compatibility.md)
   - [싱글 스레드는 그대로일까?](valkey/io-threads.md)
 
+## 📌 Architecture
+
+- ### [System Design](system-design/)
+
 ## 📌 AI
 
 - ### [Harness](harness/)
