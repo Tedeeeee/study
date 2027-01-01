@@ -214,6 +214,8 @@ int onPreToolUse(Situation s) {                       // 설명용
 | `.claude/settings.local.json` | 이 프로젝트, 나만(git에 안 올림) | 실험용 |
 | 스킬이나 하위 에이전트 설정 안의 `hooks` | 그 스킬·에이전트가 돌 때만 | 특정 작업 전용 검사 |
 
+설정 폴더(`~/.claude`)가 읽기 전용이어도 걸어 둔 훅은 돈다. Claude Code 2.1.354에서 설정 폴더가 읽기 전용일 때 `SessionStart`, `Setup`, `CwdChanged`, `FileChanged` 훅이 실행되지 않고 건너뛰어지던 버그를 고쳤다(공식 `CHANGELOG.md` 2.1.354).
+
 | | Claude Code | Codex |
 | --- | --- | --- |
 | 적는 곳 | `settings.json`(사용자, 프로젝트, 로컬) | `hooks.json`(`~/.codex/`, 프로젝트의 `.codex/`) 또는 `config.toml` |
@@ -354,9 +356,11 @@ stderr만 파일로 받으면(2>reason.txt): 파일에 그 문장이 들어 있�
 - [Addy Osmani — Agent Harness Engineering](https://addyosmani.com/blog/agent-harness-engineering/)
 - [rlaope/oh-my-hermes (GitHub)](https://github.com/rlaope/oh-my-hermes) (`d0a7e7be`, 2026-12-15) — `src/plugin_bundle/omh/toolcall_rules.py`, `docs/TOOLCALL-RULES.md`
 - [X @NeuralAlphaAI — mcp_tool 훅 onFailure: "block" (2026-12-30, 공식 릴리스 노트 미확인)](https://x.com/NeuralAlphaAI/status/2138407551004004518)
+- [Claude Code — CHANGELOG (GitHub)](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 
 ## 정리 이력
 
 - 2026-11-27: Claude와의 학습 대화, 실습, 확인 문제를 바탕으로 정리했다.
 - 2026-12-16: `oh-my-hermes` 코드 분석을 바탕으로 금지 규칙을 `pre_tool_call` 문지기 수첩으로 옮기는 설계와 실전 함정 3가지(`repeat: "once"`, 무인 실행 `block` 강등, 성능·ReDoS·`fail-open` 방어)를 보강했다.
 - 2026-12-31: 5절에 쓰기·삭제 보호용 훅은 `"onFailure": "block"`을 기본값으로 두는 편이 안전하다는 내용과, 2.1.353·2.1.354에서 `mcp_tool` 훅 서버가 끊겼을 때 동작이 갈렸다는 X 제보(공식 릴리스 노트 미확인)를 보강했다.
+- 2027-01-01: 6절에 Claude Code 2.1.354에서 읽기 전용 설정 폴더일 때 `SessionStart`·`Setup`·`CwdChanged`·`FileChanged` 훅이 건너뛰어지던 버그 수정을 보강했다.

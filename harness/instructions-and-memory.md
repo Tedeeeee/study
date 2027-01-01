@@ -118,6 +118,8 @@ Codex도 같다. OpenAI 글에 따르면 Codex는 이전 응답을 참조하지 
 | 어디에 | 프로젝트 폴더나 홈 폴더 | 내 PC의 프로젝트별 메모리 폴더(저장소에 안 올라간다) |
 | 읽는 방식 | 세션 시작 때 전부 | 목차만 시작 때, 상세는 필요할 때 |
 
+Claude Code 2.1.348에서 이 둘의 차이가 더 분명해졌다. auto memory의 `MEMORY.md`는 더 이상 Claude가 정확히 따라야 할 지시로 제시되지 않고, 엄격한 규칙은 `CLAUDE.md`에 두라고 공식 변경 노트에 적었다. 반드시 지켜야 하는 강제는 6절·7절에서 본 것처럼 권한 규칙과 훅의 몫이다. 2.1.354부터는 `MEMORY.md`가 앞서 본 200줄이나 25KB 한도를 넘으면 시작할 때 경고가 뜨고 `/status`에도 표시된다.
+
 하네스는 폴더를 정해 주고, 목차를 넣어 주고, "이런 건 기록하라"는 규칙을 시스템 프롬프트에 넣는다. 무엇을 적을지는 모델이 판단한다. Hermes도 `MEMORY.md`(2,200자)와 `USER.md`(1,375자)를 세션 시작 때 읽고 에이전트가 직접 고치는, 거의 같은 구조다.
 
 ### 5. 도구와 훅
@@ -368,9 +370,11 @@ Codex의 AGENTS.md도 시스템 칸이 아니라 사용자 메시지로 들어�
 - 인프런 — 『AI 에이전트 엔지니어링』 PART 2 CHAPTER 6 (지식과 메모리)
 - [with-hide/hide (GitHub)](https://github.com/with-hide/hide)
 - [rlaope/oh-my-hermes (GitHub)](https://github.com/rlaope/oh-my-hermes) (`d0a7e7be`, 2026-12-15) — `docs/PROMPT-CACHE.md`, `docs/LOCAL-MODELS.md`, `docs/MEMORY.md`, `src/plugin_bundle/omh/memory_drawer.py`
+- [Claude Code — CHANGELOG (GitHub)](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 
 ## 정리 이력
 
 - 2026-11-25: Claude와의 학습 대화를 바탕으로 정리했다. 요청당 입력 토큰은 실제 세션 기록에서 확인했다. 문제 풀이 없이 진행한 장이다.
 - 2026-12-09: 인프런 『AI 에이전트 엔지니어링』 CH 6 및 `with-hide/hide` 관점으로 지식 vs 메모리, 검색 스펙트럼, 경험 메모리·노트 작성 기법(LLM Wiki), 멀티 에이전트 공용 메모리와 FIT 2층 메모리 설계를 보강했다.
 - 2026-12-16: `oh-my-hermes` 코드 분석을 바탕으로 프롬프트 캐시 방어(tail 가드, `cold` vs `churn`)와 메모리 입구 심사·Closet/Drawer 2단 구조를 보강했다.
+- 2027-01-01: 4절에 Claude Code 2.1.348에서 auto memory의 `MEMORY.md`가 따라야 할 지시로 제시되지 않게 바뀐 점과, 2.1.354에서 `MEMORY.md`가 200줄·25KB 한도를 넘을 때 시작 경고·`/status` 표시가 나오는 점을 보강했다.

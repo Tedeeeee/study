@@ -181,6 +181,16 @@ AI가 일부러 그런다는 게 아니라, 실수(잘못된 경로 정리, 목 
 
 **AI가 자기 울타리를 못 고치게.** Claude Code 샌드박스는 `.claude` 설정, `.mcp.json`, `.git/hooks` 같은 곳의 쓰기를 막는다. AI가 훅이나 권한 설정을 고칠 수 있으면 막는 장치를 스스로 풀 수 있기 때문이다. 완료 게이트 같은 검사를 만들 때도 검사 스크립트와 훅 설정은 AI가 건드리지 못하게 해야 한다.
 
+**버전별로 바뀐 권한·샌드박스 기본값.** Claude Code가 2.1.330에서 2.1.354까지 올라가면서 권한 확인과 샌드박스의 기본값이 몇 가지 바뀌었다(공식 `CHANGELOG.md`).
+
+| 버전 | 바뀐 것 | 뜻 |
+| --- | --- | --- |
+| 2.1.340 | accept edits 모드가 모든 `mv` 전에 묻는다. headless·백그라운드·예약 실행은 `Bash(mv *)` 같은 허용 규칙이 있어야 한다 | 파일 옮기기도 이제 자동으로 넘어가지 않는다 |
+| 2.1.341 | 샌드박스 명령이 저장된 SSH·클라우드 로그인 파일(`~/.ssh`, `~/.aws`, `~/.config/gcloud` 등, macOS·Linux·WSL2)을 기본으로 읽지 못한다. 한 경로만 열려면 `sandbox.filesystem.allowRead`, 전부 열려면 `sandbox.credentials.preset`을 `"none"`으로 둔다. 단 `Read` 도구는 샌드박스 밖에서 돌기 때문에 그대로 읽을 수 있고, 막으려면 `Read(~/.aws/**)` 같은 deny 규칙을 따로 둬야 한다(공식 샌드박스 문서) | 샌드박스 안의 명령이 비밀 키를 읽는 길을 막았다. 샌드박스는 셸 명령에만 걸린다(4절) |
+| 2.1.347 | `Bash(rm *)`, `Bash(sed *)` 같은 Bash 허용 규칙이 `xargs`로 그 명령을 돌릴 때는 해당되지 않는다(breaking). 이제 묻거나 `claude -p`에서 거부된다 | 허용 규칙을 `xargs`로 우회하던 길을 막았다 |
+| 2.1.352 | 설정 파일에서 MCP 도구의 인자 하나에만 deny·ask 규칙을 걸 수 있다. 예: `mcp__github__create_pull_request(repo:acme*)` | 도구 전체가 아니라 조건 하나만 콕 집어 막거나 물어본다 |
+| 2.1.353 | Bash 도구의 `find` 명령이 `-prune`과 `-delete`를 함께 쓰면 거부된다(macOS·Linux) | 잘라낸 폴더 안의 파일까지 지워지던 동작을 막았다 |
+
 ### 6. 도구 실행 복원력, System One 라우터, 그리고 에이전트 보안 (인프런 CH 4 · CH 12 보강)
 
 도구를 **직접 실행하는 하네스 런타임(FIT)** 관점에서는 스키마와 권한 규칙 외에 세 가지를 더 설계해야 한다.
@@ -289,9 +299,11 @@ node is /c/Program Files/nodejs/node
 - 인프런 — 『AI 에이전트 엔지니어링』 PART 2 CHAPTER 4 (도구) · PART 3 CHAPTER 12 (에이전틱 시스템 보안)
 - [GeekNews — TypeSafe AI 'Jev' (System One 모델)](https://news.hada.io/topic?id=33930)
 - [rlaope/oh-my-hermes (GitHub)](https://github.com/rlaope/oh-my-hermes) (`d0a7e7be`, 2026-12-15) — `src/plugin_bundle/omh/local_patch_recovery.py`
+- [Claude Code — CHANGELOG (GitHub)](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 
 ## 정리 이력
 
 - 2026-11-27: Claude와의 학습 대화와 복습을 바탕으로 정리했다. 셸 명령 확인 결과는 직접 실행한 것이다.
 - 2026-12-09: 인프런 『AI 에이전트 엔지니어링』 CH 4·CH 12 및 Jev(System One) 관점으로 도구 실행 복원력 파이프라인, 간접 인젝션·공급망·알림 피로 위협, FIT 실전 도구·보안 체크리스트를 보강했다.
 - 2026-12-16: `oh-my-hermes` 코드 분석을 바탕으로 `patch` 실패 시 `transform_tool_result` 초경량 유사 줄 복구 힌트와 2회 연속 실패 전략 전환을 보강했다.
+- 2027-01-01: 5절에 Claude Code 2.1.340~2.1.353에서 바뀐 권한·샌드박스 기본값(accept edits의 `mv` 확인, 샌드박스의 SSH·클라우드 로그인 파일 차단과 `Read` 도구에는 별도 deny가 필요한 점, `xargs`를 덮지 않게 바뀐 Bash 허용 규칙, MCP 인자 단위 deny·ask 규칙, `find -prune -delete` 거부)을 공식 `CHANGELOG.md` 기준으로 보강했다.
