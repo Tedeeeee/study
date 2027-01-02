@@ -181,7 +181,7 @@ AI가 일부러 그런다는 게 아니라, 실수(잘못된 경로 정리, 목 
 
 **AI가 자기 울타리를 못 고치게.** Claude Code 샌드박스는 `.claude` 설정, `.mcp.json`, `.git/hooks` 같은 곳의 쓰기를 막는다. AI가 훅이나 권한 설정을 고칠 수 있으면 막는 장치를 스스로 풀 수 있기 때문이다. 완료 게이트 같은 검사를 만들 때도 검사 스크립트와 훅 설정은 AI가 건드리지 못하게 해야 한다.
 
-**버전별로 바뀐 권한·샌드박스 기본값.** Claude Code가 2.1.330에서 2.1.354까지 올라가면서 권한 확인과 샌드박스의 기본값이 몇 가지 바뀌었다(공식 `CHANGELOG.md`).
+**버전별로 바뀐 권한·샌드박스 기본값.** Claude Code가 2.1.330에서 2.1.358까지 올라가면서 권한 확인과 샌드박스의 기본 동작이 몇 가지 바뀌었다(공식 `CHANGELOG.md`).
 
 | 버전 | 바뀐 것 | 뜻 |
 | --- | --- | --- |
@@ -190,6 +190,11 @@ AI가 일부러 그런다는 게 아니라, 실수(잘못된 경로 정리, 목 
 | 2.1.347 | `Bash(rm *)`, `Bash(sed *)` 같은 Bash 허용 규칙이 `xargs`로 그 명령을 돌릴 때는 해당되지 않는다(breaking). 이제 묻거나 `claude -p`에서 거부된다 | 허용 규칙을 `xargs`로 우회하던 길을 막았다 |
 | 2.1.352 | 설정 파일에서 MCP 도구의 인자 하나에만 deny·ask 규칙을 걸 수 있다. 예: `mcp__github__create_pull_request(repo:acme*)` | 도구 전체가 아니라 조건 하나만 콕 집어 막거나 물어본다 |
 | 2.1.353 | Bash 도구의 `find` 명령이 `-prune`과 `-delete`를 함께 쓰면 거부된다(macOS·Linux) | 잘라낸 폴더 안의 파일까지 지워지던 동작을 막았다 |
+| 2.1.358 | Windows Git Bash에서 대상 경로를 적지 않은 `rm`(예: `cd out && rm -rf *`)을 auto mode가 묻거나 거부하는 대신 검사한다 | 와일드카드 삭제를 무조건 묻거나 막지 않고, auto mode의 검사가 위험도를 먼저 보게 바뀌었다 |
+
+**프로젝트가 전역에서 막은 권한을 못 풀게(OmO v5.1.202).** 오픈소스 하네스 OmO도 2026-12-29 v5.1.202에서 같은 원칙을 설정 파일에 넣었다(릴리스 노트). 사용자 전역 `~/.omo/omo.jsonc`에서 어떤 에이전트에게 금지한 것은 프로젝트의 `.omo/omo.jsonc`가 풀지 못한다. 프로젝트가 바꿀 수 있는 것은 컴퓨터 제어, OpenClaw, 모니터, 백그라운드 서비스, 메모리 동기화, `claude_code` 기능을 끄는 것뿐이고 켜는 쪽으로는 못 바꾼다. 컴퓨터 엔진 경로, 중지 키(stop key), 감사 로그, OpenClaw 게이트웨이·훅·응답 리스너, git 변수, 모니터 허용 명령, 모델 데이터 주소는 전역 설정에서만 읽고, 프로젝트에 적혀 있으면 무시하며 그 사실을 알려 준다. 같은 버전에서 승인 질문도 재시작을 넘어 이어진다. OmO가 답을 기다리다 종료되면 다시 켠 뒤 같은 질문을 그대로 다시 묻고, 질문을 복원하지 못하거나 시간이 다 됐으면 '아니오'로 처리한다(fail-closed).
+
+**Codex CLI 0.180.0의 승인 리뷰 기본값.** 2026-12-23 공개된 Codex CLI 0.180.0부터 조건을 갖춘 `workspace-write` 세션은 자동 승인 리뷰(`approvals_reviewer = "auto_review"`)를 기본값으로 쓴다. 리뷰어를 따로 정하지 않았고 OpenAI 기본 엔드포인트(또는 알아보는 OpenAI API 주소)에 Guardian 승인이 켜져 있으며, 승인 정책이 Guardian을 지원하고 실제 권한이 `workspace-write`로 정해지는 경우다. 명시적으로 고른 리뷰어와 관리 정책은 그대로 우선한다(릴리스 노트 #68884). 리눅스 샌드박스가 심볼릭 링크·바인드 마운트를 거칠 때도 권한을 제대로 지키게 했고, 동시에 도는 샌드박스 실행이 쓰던 마운트 지점을 지우던 문제도 고쳤다(#68890, #68907).
 
 ### 6. 도구 실행 복원력, System One 라우터, 그리고 에이전트 보안 (인프런 CH 4 · CH 12 보강)
 
@@ -300,6 +305,8 @@ node is /c/Program Files/nodejs/node
 - [GeekNews — TypeSafe AI 'Jev' (System One 모델)](https://news.hada.io/topic?id=33930)
 - [rlaope/oh-my-hermes (GitHub)](https://github.com/rlaope/oh-my-hermes) (`d0a7e7be`, 2026-12-15) — `src/plugin_bundle/omh/local_patch_recovery.py`
 - [Claude Code — CHANGELOG (GitHub)](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+- [OmO — v5.1.202 릴리스 노트 (GitHub)](https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.202) (2026-12-29)
+- [Codex CLI — 0.180.0 릴리스 노트 (GitHub)](https://github.com/openai/codex/releases/tag/rust-v0.180.0) (2026-12-23)
 
 ## 정리 이력
 
@@ -307,3 +314,4 @@ node is /c/Program Files/nodejs/node
 - 2026-12-09: 인프런 『AI 에이전트 엔지니어링』 CH 4·CH 12 및 Jev(System One) 관점으로 도구 실행 복원력 파이프라인, 간접 인젝션·공급망·알림 피로 위협, FIT 실전 도구·보안 체크리스트를 보강했다.
 - 2026-12-16: `oh-my-hermes` 코드 분석을 바탕으로 `patch` 실패 시 `transform_tool_result` 초경량 유사 줄 복구 힌트와 2회 연속 실패 전략 전환을 보강했다.
 - 2027-01-01: 5절에 Claude Code 2.1.340~2.1.353에서 바뀐 권한·샌드박스 기본값(accept edits의 `mv` 확인, 샌드박스의 SSH·클라우드 로그인 파일 차단과 `Read` 도구에는 별도 deny가 필요한 점, `xargs`를 덮지 않게 바뀐 Bash 허용 규칙, MCP 인자 단위 deny·ask 규칙, `find -prune -delete` 거부)을 공식 `CHANGELOG.md` 기준으로 보강했다.
+- 2027-01-02: 5절에 OmO v5.1.202(프로젝트 설정이 전역에서 막은 권한을 풀지 못하게 한 것, 재시작 뒤 승인 질문 복원 실패 시 거부로 처리), Claude Code 2.1.358(Windows Git Bash에서 대상을 적지 않은 `rm`을 auto mode가 검사), Codex CLI 0.180.0(조건을 갖춘 `workspace-write` 세션의 자동 승인 리뷰 기본화)을 각 릴리스 노트 기준으로 보강했다.
